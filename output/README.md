@@ -1,23 +1,23 @@
 # Best V2Ray configs
 
-Last update: **2026-11-28 20:32:39 UTC**
+Last update: **2026-11-29 02:32:33 UTC**
 
 Source: <https://raw.githubusercontent.com/miladtahanian/V2RayCFGDumper/refs/heads/main/sub.txt>
 
-Scanned **102** configs, **57** responded, showing the best **10**.
+Scanned **152** configs, **56** responded, showing the best **10**.
 
 | # | Protocol | Latency | Speed | Server | Name |
 |---:|---|---:|---:|---|---|
-| 1 | VLESS | 851 ms | 7.51 Mbps | `188.114.98.0:443` | 🌐سرور 131 - Aza-07- MTSRVRS |
-| 2 | SS | 2411 ms | 7.68 Mbps | `47.254.169.3:443` | 🌐سرور 135 - Aza-07- MTSRVRS |
-| 3 | VLESS | 3111 ms | 7.36 Mbps | `188.114.98.0:443` | 🌐سرور 46 - Aza-07- MTSRVRS |
-| 4 | SS | 2229 ms | 7.02 Mbps | `51.38.127.93:8080` | 🌐سرور 53 - Aza-07- MTSRVRS |
-| 5 | VMESS | 1157 ms | 6.04 Mbps | `ir.wbzo.ir:2080` | 🇩🇪 Join+Telegram:@Farah_VPN 🇩🇪 |
-| 6 | VLESS | 3859 ms | 5.39 Mbps | `71b840t.de7.h1clayd.click:443` | 🌐سرور 201 - Aza-07- MTSRVRS |
-| 7 | SS | 1141 ms | 3.80 Mbps | `8.209.80.17:443` | 🌐سرور 232 - Aza-07- MTSRVRS |
-| 8 | VLESS | 1088 ms | 3.75 Mbps | `178.172.227.124:10443` | 🌐سرور 183 - Aza-07- MTSRVRS |
-| 9 | VLESS | 724 ms | 2.24 Mbps | `78.159.240.11:445` | 🌐سرور 57 - Aza-07- MTSRVRS |
-| 10 | VLESS | 1222 ms | 2.62 Mbps | `5.175.138.181:6789` | 🌐سرور 39 - Aza-07- MTSRVRS |
+| 1 | VLESS | 1537 ms | 19.30 Mbps | `188.114.98.0:443` | 🌐سرور 396 - Aza-08- MTSRVRS |
+| 2 | VLESS | 746 ms | 15.17 Mbps | `188.114.98.0:443` | 🌐سرور 380 - Aza-08- MTSRVRS |
+| 3 | VLESS | 537 ms | 8.75 Mbps | `31.77.13.2:443` | 🌐سرور 230 - Aza-08- MTSRVRS |
+| 4 | VLESS | 429 ms | 7.92 Mbps | `178.172.227.124:10443` | 🌐سرور 449 - Aza-08- MTSRVRS |
+| 5 | VLESS | 516 ms | 7.67 Mbps | `45.131.184.173:8443` | 🌐سرور 170 - Aza-08- MTSRVRS |
+| 6 | SS | 426 ms | 6.97 Mbps | `51.38.127.93:8080` | 🌐سرور 72 - Aza-08- MTSRVRS |
+| 7 | VLESS | 612 ms | 7.64 Mbps | `www.gov.se:8080` | 🌐سرور 254 - Aza-08- MTSRVRS |
+| 8 | SS | 764 ms | 7.21 Mbps | `47.254.174.203:443` | 🌐سرور 57 - Aza-08- MTSRVRS |
+| 9 | VLESS | 827 ms | 7.12 Mbps | `78.159.240.11:445` | 🌐سرور 61 - Aza-08- MTSRVRS |
+| 10 | SS | 389 ms | 5.13 Mbps | `18.193.102.118:443` | 🌐سرور 359 - Aza-08- MTSRVRS |
 
 ## Subscription URLs
 
