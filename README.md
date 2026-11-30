@@ -184,7 +184,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install_task.ps1 -Interval
 run.cmd                    # اسکن کامل + انتشار در GitHub
 run.cmd --no-push          # اسکن و نوشتن فایل‌ها، بدون push
 run.cmd --limit 20         # فقط ۲۰ کانفیگ اول (تست سریع)
-run.cmd --top 10 -v        # ۱۰ کانفیگ برتر + لاگ کامل
+run.cmd --batches 2        # دو بستهٔ ۱۰تایی (۲۰ کانفیگ) منتشر کن
+run.cmd --top 10 -v        # ۱۰ کانفیگ در هر بسته + لاگ کامل
 ```
 
 اگر مستقیم با PowerShell اجرا می‌کنید، دسترسی اجرای اسکریپت را موقتاً باز کنید:
@@ -198,6 +199,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1 --no-push
 ```text
 --source <URL>        تغییر آدرس اشتراک مبدأ
 --protocols vless,vmess,trojan,ss
+--top 10              تعداد کانفیگ در هر بسته
+--batches 4           تعداد بسته‌های اشتراک
 --concurrency 8       تعداد تست هم‌زمان
 --xray <PATH>         مسیر دیگر برای Xray
 --no-prefilter        رد کردن فیلتر سریع TCP
