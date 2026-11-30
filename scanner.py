@@ -35,6 +35,7 @@ DEFAULT_CONFIG: dict = {
     "source_urls": [],
     "fetch_timeout": 30,
     "top_n": 10,
+    "batch_count": 1,
     "max_per_host": 2,
     "min_speed_mbps": 0.3,
     "protocols": ["vless", "vmess", "trojan", "ss"],
@@ -275,7 +276,8 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--config", default="config.json", help="path to config.json")
     parser.add_argument("--source", help="override source_url")
     parser.add_argument("--limit", type=int, default=0, help="test at most N unique nodes")
-    parser.add_argument("--top", type=int, help="number of nodes to publish")
+    parser.add_argument("--top", type=int, help="number of nodes per subscription batch")
+    parser.add_argument("--batches", type=int, help="number of subscription batches to publish")
     parser.add_argument("--concurrency", type=int, help="parallel Xray tests")
     parser.add_argument("--protocols", help="comma separated protocols (default: vless,vmess,trojan,ss)")
     parser.add_argument("--xray", help="path to the Xray binary")
@@ -305,6 +307,8 @@ def main(argv: list[str] | None = None) -> int:
         config["source_urls"] = []
     if args.top is not None:
         config["top_n"] = max(1, args.top)
+    if args.batches is not None:
+        config["batch_count"] = max(1, args.batches)
     if args.concurrency is not None:
         config["concurrency"] = max(1, args.concurrency)
     if args.xray:
@@ -327,6 +331,8 @@ def main(argv: list[str] | None = None) -> int:
     runtime_dir = base / "runtime"
     xray_path = _resolve_xray(base, str(config.get("xray_path", "bin/xray.exe")))
     top_n = max(1, int(config.get("top_n", 10)))
+    batch_count = max(1, int(config.get("batch_count", 1)))
+    total_needed = top_n * batch_count
     max_per_host = max(0, int(config.get("max_per_host", 2)))
     started = time.perf_counter()
 
@@ -346,6 +352,9 @@ def main(argv: list[str] | None = None) -> int:
     if len(source_urls) > 1:
         LOGGER.info("Fallback source: %s", ", ".join(source_urls[1:]))
     LOGGER.info("Xray: %s", xray_path)
+    LOGGER.info(
+        "Target: up to %d configs in %d batch(es) of %d", total_needed, batch_count, top_n
+    )
 
     if not xray_path.exists():
         LOGGER.error("Xray binary not found: %s", xray_path)
@@ -406,17 +415,38 @@ def main(argv: list[str] | None = None) -> int:
 
         selected = _rank(
             results,
-            top_n=top_n,
+            top_n=total_needed,
             max_per_host=max_per_host,
             min_speed_mbps=float(config.get("min_speed_mbps", 0.3)),
         )
         if not selected:
             LOGGER.error("No configuration could be selected")
             return 1
-        stats["selected"] = len(selected)
-        if len(selected) < top_n:
+        full_batches = len(selected) // top_n
+        if full_batches == 0:
+            LOGGER.error(
+                "Only %d nodes passed the tests; need at least %d for one full batch",
+                len(selected),
+                top_n,
+            )
+            return 1
+        if full_batches * top_n < len(selected):
             LOGGER.warning(
-                "Only %d nodes passed the tests; requested %d", len(selected), top_n
+                "Only %d usable nodes; publishing %d in %d full batch(es) of %d",
+                len(selected),
+                full_batches * top_n,
+                full_batches,
+                top_n,
+            )
+            selected = selected[: full_batches * top_n]
+        stats["selected"] = len(selected)
+        stats["batches"] = full_batches
+        if len(selected) < total_needed:
+            LOGGER.warning(
+                "Requested %d configs for %d batches; publishing %d",
+                total_needed,
+                batch_count,
+                len(selected),
             )
         _print_selected(selected)
 
@@ -427,6 +457,7 @@ def main(argv: list[str] | None = None) -> int:
             source_url=str(config["source_url"]),
             stats=stats,
             duration=duration,
+            batch_size=top_n,
         )
         LOGGER.info("Wrote %d files to %s", len(outputs), output_dir)
 
@@ -436,6 +467,16 @@ def main(argv: list[str] | None = None) -> int:
         if urls:
             LOGGER.info("PassWall 2 subscription (base64): %s", urls["base64"])
             LOGGER.info("Plain links:                      %s", urls["plain"])
+            url_base = urls.get("base")
+            if url_base:
+                batches = (len(selected) + top_n - 1) // top_n
+                for index in range(1, batches + 1):
+                    LOGGER.info(
+                        "Batch %02d (base64): %s/sub-%02d-base64.txt",
+                        index,
+                        url_base,
+                        index,
+                    )
         else:
             LOGGER.info("Local subscription: %s", outputs["sub_base64.txt"])
 

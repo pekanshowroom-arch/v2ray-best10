@@ -71,6 +71,34 @@ def _atomic_write(path: Path, text: str) -> None:
     os.replace(temporary, path)
 
 
+def _result_entry(result: TestResult, rank: int) -> dict:
+    name = format_name(result, rank)
+    return {
+        "rank": rank,
+        "protocol": result.config.protocol,
+        "host": result.config.host,
+        "port": result.config.port,
+        "latency_ms": round(result.latency_ms, 1) if result.latency_ms else None,
+        "speed_mbps": round(result.speed_mbps, 3) if result.speed_mbps else None,
+        "score": round(result.score, 4),
+        "name": name,
+        "uri": rewrite_uri(result.config.uri, name),
+    }
+
+
+def _batch_name(index: int) -> str:
+    return f"sub-{index:02d}"
+
+
+def _batch_file(index: int) -> dict:
+    name = _batch_name(index)
+    return {
+        "index": index,
+        "base64": f"{name}-base64.txt",
+        "plain": f"{name}.txt",
+    }
+
+
 def _metadata(
     results: list[TestResult],
     *,
@@ -78,26 +106,31 @@ def _metadata(
     stats: dict[str, int],
     duration: float,
     generated_at: datetime,
+    batch_size: int,
 ) -> dict:
+    entries = [_result_entry(result, rank) for rank, result in enumerate(results, start=1)]
+    batches = []
+    for offset in range(0, len(entries), batch_size):
+        chunk = entries[offset : offset + batch_size]
+        index = len(batches) + 1
+        batches.append(
+            {
+                "index": index,
+                "count": len(chunk),
+                "first_rank": chunk[0]["rank"],
+                "last_rank": chunk[-1]["rank"],
+                "files": _batch_file(index),
+                "selected": chunk,
+            }
+        )
     return {
         "generated_at": generated_at.astimezone(timezone.utc).isoformat(timespec="seconds"),
         "source_url": source_url,
         "duration_seconds": round(duration, 1),
+        "batch_size": batch_size,
         "stats": stats,
-        "selected": [
-            {
-                "rank": rank,
-                "protocol": result.config.protocol,
-                "host": result.config.host,
-                "port": result.config.port,
-                "latency_ms": round(result.latency_ms, 1) if result.latency_ms else None,
-                "speed_mbps": round(result.speed_mbps, 3) if result.speed_mbps else None,
-                "score": round(result.score, 4),
-                "name": format_name(result, rank),
-                "uri": rewrite_uri(result.config.uri, format_name(result, rank)),
-            }
-            for rank, result in enumerate(results, start=1)
-        ],
+        "batches": batches,
+        "selected": entries,
     }
 
 
@@ -107,6 +140,7 @@ def _readme(
     source_url: str,
     stats: dict[str, int],
     generated_at: datetime,
+    batch_size: int,
 ) -> str:
     lines = [
         "# Best V2Ray configs",
@@ -118,26 +152,46 @@ def _readme(
         (
             f"Scanned **{stats.get('tested', 0)}** configs, "
             f"**{stats.get('working', 0)}** responded, "
-            f"showing the best **{len(results)}**."
+            f"showing the best **{len(results)}** in batches of **{batch_size}**."
         ),
         "",
-        "| # | Protocol | Latency | Speed | Server | Name |",
-        "|---:|---|---:|---:|---|---|",
+        "## Subscription batches",
+        "",
+        "| Batch | Configs | Ranks | Base64 file | Plain file |",
+        "|---:|---:|---|---|---|",
+    ]
+    for index, offset in enumerate(range(0, len(results), batch_size), start=1):
+        count = min(batch_size, len(results) - offset)
+        lines.append(
+            f"| {index:02d} | {count} | {offset + 1}-{offset + count} | "
+            f"`{_batch_name(index)}-base64.txt` | `{_batch_name(index)}.txt` |"
+        )
+
+    lines += [
+        "",
+        "## Selected configs",
+        "",
+        "| # | Batch | Protocol | Latency | Speed | Server | Name |",
+        "|---:|---:|---|---:|---:|---|---|",
     ]
     for rank, result in enumerate(results, start=1):
+        batch_index = (rank - 1) // batch_size + 1
         latency = f"{result.latency_ms:.0f} ms" if result.latency_ms else "n/a"
         speed = f"{result.speed_mbps:.2f} Mbps" if result.speed_mbps else "n/a"
         name = _clean_display_name(result.config.name).replace("|", "-")
         lines.append(
-            f"| {rank} | {result.config.protocol.upper()} | {latency} | {speed} | "
+            f"| {rank} | {batch_index:02d} | {result.config.protocol.upper()} | {latency} | {speed} | "
             f"`{result.config.host}:{result.config.port}` | {name} |"
         )
+
     lines += [
         "",
         "## Subscription URLs",
         "",
-        "- `sub_base64.txt` - standard base64 subscription (recommended for PassWall 2)",
-        "- `sub.txt` - plain links, one per line",
+        "- `sub_base64.txt` / `sub-01-base64.txt` - batch 1 (best configs, recommended for the router)",
+        "- `sub-02-base64.txt`, `sub-03-base64.txt`, ... - the next batches, 10 configs each",
+        "- `sub-all-base64.txt` - every selected config in one subscription",
+        "- `sub.txt`, `sub-01.txt`, `sub-02.txt`, ... - the same batches as plain links",
         "",
         "Use the **raw** GitHub URL of one of these files in your router. "
         "The repository is updated automatically by the scanner.",
@@ -155,32 +209,76 @@ def write_outputs(
     source_url: str,
     stats: dict[str, int],
     duration: float,
+    batch_size: int = 10,
 ) -> dict[str, Path]:
     output_dir.mkdir(parents=True, exist_ok=True)
     generated_at = datetime.now().astimezone()
+    batch_size = max(1, int(batch_size))
     links = build_links(results)
 
-    plain = "\n".join(links) + "\n"
-    encoded = base64.b64encode("\n".join(links).encode("utf-8")).decode("ascii")
+    files: dict[str, Path] = {}
+    for index, offset in enumerate(range(0, len(links), batch_size), start=1):
+        chunk = links[offset : offset + batch_size]
+        name = _batch_name(index)
+        plain_path = output_dir / f"{name}.txt"
+        base64_path = output_dir / f"{name}-base64.txt"
+        _atomic_write(plain_path, "\n".join(chunk) + "\n")
+        _atomic_write(
+            base64_path,
+            base64.b64encode("\n".join(chunk).encode("utf-8")).decode("ascii"),
+        )
+        files[f"{name}.txt"] = plain_path
+        files[f"{name}-base64.txt"] = base64_path
+
+    # A later scan can produce fewer batches than an earlier one.  Remove the
+    # now-unused batch files so the repository does not keep advertising stale
+    # nodes.  The removed paths stay in ``files`` so the git publisher stages
+    # the deletions as well.
+    batch_total = (len(links) + batch_size - 1) // batch_size
+    for candidate in output_dir.iterdir():
+        match = re.fullmatch(r"sub-(\d{2,})(?:-base64)?\.txt", candidate.name)
+        if match and int(match.group(1)) > batch_total:
+            candidate.unlink()
+            files[f"removed-{candidate.name}"] = candidate
+
+    # Backwards-compatible aliases: the router already points at sub_base64.txt,
+    # so that file always contains the first (best) batch.
+    first = links[:batch_size]
+    all_plain = "\n".join(links) + "\n"
+    all_base64 = base64.b64encode("\n".join(links).encode("utf-8")).decode("ascii")
+    aliases = {
+        "sub.txt": "\n".join(first) + "\n",
+        "sub_base64.txt": base64.b64encode("\n".join(first).encode("utf-8")).decode("ascii"),
+        "sub-all.txt": all_plain,
+        "sub-all-base64.txt": all_base64,
+    }
+    for name, content in aliases.items():
+        path = output_dir / name
+        _atomic_write(path, content)
+        files[name] = path
+
     metadata = _metadata(
         results,
         source_url=source_url,
         stats=stats,
         duration=duration,
         generated_at=generated_at,
+        batch_size=batch_size,
     )
-    readme = _readme(results, source_url=source_url, stats=stats, generated_at=generated_at)
-
-    files = {
-        "sub.txt": output_dir / "sub.txt",
-        "sub_base64.txt": output_dir / "sub_base64.txt",
-        "best10.json": output_dir / "best10.json",
-        "README.md": output_dir / "README.md",
-    }
-    _atomic_write(files["sub.txt"], plain)
-    _atomic_write(files["sub_base64.txt"], encoded)
-    _atomic_write(files["best10.json"], json.dumps(metadata, ensure_ascii=False, indent=2) + "\n")
-    _atomic_write(files["README.md"], readme)
+    readme = _readme(
+        results,
+        source_url=source_url,
+        stats=stats,
+        generated_at=generated_at,
+        batch_size=batch_size,
+    )
+    for name, content in {
+        "best10.json": json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
+        "README.md": readme,
+    }.items():
+        path = output_dir / name
+        _atomic_write(path, content)
+        files[name] = path
     return files
 
 
@@ -268,5 +366,8 @@ def raw_urls(repo_dir: Path, branch: str) -> dict[str, str]:
     return {
         "base64": f"{base}/sub_base64.txt",
         "plain": f"{base}/sub.txt",
+        "all_base64": f"{base}/sub-all-base64.txt",
+        "all_plain": f"{base}/sub-all.txt",
+        "base": base,
         "metadata": f"{base}/best10.json",
     }
