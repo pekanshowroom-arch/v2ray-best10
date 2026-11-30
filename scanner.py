@@ -35,7 +35,7 @@ DEFAULT_CONFIG: dict = {
     "source_urls": [],
     "fetch_timeout": 30,
     "top_n": 10,
-    "batch_count": 1,
+    "batch_count": 4,
     "max_per_host": 2,
     "min_speed_mbps": 0.3,
     "protocols": ["vless", "vmess", "trojan", "ss"],
