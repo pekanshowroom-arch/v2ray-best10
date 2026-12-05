@@ -1,10 +1,10 @@
 # Best V2Ray configs
 
-Last update: **2026-12-05 14:33:07 UTC**
+Last update: **2026-12-05 20:34:06 UTC**
 
 Source: <https://raw.githubusercontent.com/miladtahanian/V2RayCFGDumper/refs/heads/main/sub.txt>
 
-Scanned **152** configs, **41** responded, showing the best **40** in batches of **10**.
+Scanned **161** configs, **44** responded, showing the best **40** in batches of **10**.
 
 ## Subscription batches
 
@@ -19,46 +19,46 @@ Scanned **152** configs, **41** responded, showing the best **40** in batches of
 
 | # | Batch | Protocol | Latency | Speed | Server | Name |
 |---:|---:|---|---:|---:|---|---|
-| 1 | 01 | SS | 819 ms | 7.77 Mbps | `47.254.128.109:443` | 🌐سرور 198 - Aza-14- MTSRVRS |
-| 2 | 01 | SS | 833 ms | 7.10 Mbps | `151.241.19.29:19999` | 🌐سرور 75 - Aza-14- MTSRVRS |
-| 3 | 01 | VLESS | 1194 ms | 6.65 Mbps | `178.107.54.36:443` | 🌐سرور 295 - Aza-14- MTSRVRS |
-| 4 | 01 | VMESS | 1438 ms | 6.41 Mbps | `188.114.96.2:443` | 🇨🇦@FreakConfig |
-| 5 | 01 | VMESS | 691 ms | 5.53 Mbps | `www.gptcloudai.com:443` | 🇩🇪@FreakConfig |
-| 6 | 01 | VLESS | 4929 ms | 6.12 Mbps | `85.90.197.220:443` | 🌐سرور 364 - Aza-14- MTSRVRS |
-| 7 | 01 | VLESS | 1100 ms | 5.59 Mbps | `94.185.83.38:443` | 🌐سرور 30 - Aza-14- MTSRVRS |
-| 8 | 01 | VLESS | 1211 ms | 5.28 Mbps | `196.196.148.227:443` | 🌐سرور 86 - Aza-14- MTSRVRS |
-| 9 | 01 | VMESS | 640 ms | 4.76 Mbps | `172.67.156.121:443` | 🇩🇪@FreakConfig |
-| 10 | 01 | SS | 413 ms | 3.80 Mbps | `18.130.7.16:443` | 🌐سرور 111 - Aza-14- MTSRVRS |
-| 11 | 02 | SS | 364 ms | 3.29 Mbps | `8.209.106.54:443` | 🌐سرور 17 - Aza-14- MTSRVRS |
-| 12 | 02 | VLESS | 4028 ms | 4.49 Mbps | `136.148.77.240:443` | 🌐سرور 217 - Aza-14- MTSRVRS |
-| 13 | 02 | SS | 358 ms | 3.24 Mbps | `8.209.118.36:443` | 🌐سرور 62 - Aza-14- MTSRVRS |
-| 14 | 02 | VLESS | 656 ms | 3.76 Mbps | `176.108.245.73:443` | 🌐سرور 260 - Aza-14- MTSRVRS |
-| 15 | 02 | SS | 384 ms | 2.97 Mbps | `107.151.141.238:443` | 🌐سرور 340 - Aza-14- MTSRVRS |
-| 16 | 02 | VLESS | 1136 ms | 3.77 Mbps | `149.88.106.72:52014` | 🌐سرور 254 - Aza-14- MTSRVRS |
-| 17 | 02 | SS | 1620 ms | 3.82 Mbps | `198.100.154.175:8080` | 🌐سرور 104 - Aza-14- MTSRVRS |
-| 18 | 02 | VLESS | 745 ms | 3.17 Mbps | `94.228.222.89:443` | 🌐 به روزرسانی شده درAza-14 - 14:56 |
-| 19 | 02 | SS | 5938 ms | 3.72 Mbps | `47.254.167.157:443` | 🌐سرور 150 - Aza-14- MTSRVRS |
-| 20 | 02 | SS | 937 ms | 3.22 Mbps | `89.127.4.161:443` | 🌐سرور 118 - Aza-14- MTSRVRS |
-| 21 | 03 | VLESS | 1660 ms | 2.28 Mbps | `188.114.98.0:443` | 🌐سرور 391 - Aza-14- MTSRVRS |
-| 22 | 03 | VMESS | 2973 ms | 2.29 Mbps | `8.222.172.146:54327` | 🇸🇬 Join+Telegram:@Farah_VPN 🇸🇬 |
-| 23 | 03 | VLESS | 1677 ms | 1.84 Mbps | `cloud-de01.dynv6.net:443` | 🌐سرور 65 - Aza-14- MTSRVRS |
-| 24 | 03 | SS | 382 ms | 0.75 Mbps | `8.209.119.13:443` | 🌐سرور 310 - Aza-14- MTSRVRS |
-| 25 | 03 | VMESS | 2706 ms | 1.69 Mbps | `avgobeat.org:443` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
-| 26 | 03 | VLESS | 887 ms | 1.32 Mbps | `177.202.65.183:8443` | 🌐سرور 45 - Aza-14- MTSRVRS |
-| 27 | 03 | SS | 515 ms | 0.50 Mbps | `18.134.246.224:443` | 🌐سرور 66 - Aza-14- MTSRVRS |
-| 28 | 03 | VLESS | 3210 ms | 0.37 Mbps | `185.230.136.79:49895` | 🌐سرور 286 - Aza-14- MTSRVRS |
-| 29 | 03 | VLESS | 1085 ms | 0.27 Mbps | `138.124.37.18:443` | 🌐سرور 110 - Aza-14- MTSRVRS |
-| 30 | 03 | VMESS | 1183 ms | 0.12 Mbps | `67.220.95.3:18000` | @filembad |
-| 31 | 04 | SS | 1454 ms | 0.16 Mbps | `141.98.101.181:443` | 🌐سرور 115 - Aza-14- MTSRVRS |
-| 32 | 04 | VMESS | 2068 ms | 0.09 Mbps | `169.197.142.22:18000` | @filembad |
-| 33 | 04 | VMESS | 2910 ms | 0.05 Mbps | `47.86.90.31:443` | 🇭🇰 Join+Telegram:@Farah_VPN 🇭🇰 |
-| 34 | 04 | SS | 2625 ms | 0.02 Mbps | `167.17.64.22:19999` | 🌐سرور 202 - Aza-14- MTSRVRS |
-| 35 | 04 | SS | 6218 ms | 0.07 Mbps | `211.233.33.228:8388` | 🌐سرور 270 - Aza-14- MTSRVRS |
-| 36 | 04 | SS | 700 ms | n/a | `8.211.38.164:443` | 🌐سرور 362 - Aza-14- MTSRVRS |
-| 37 | 04 | VMESS | 1113 ms | n/a | `188.114.96.1:443` | 🇨🇦@FreakConfig |
-| 38 | 04 | VLESS | 2392 ms | n/a | `135.126.21.141:47443` | 🌐سرور 61 - Aza-14- MTSRVRS |
-| 39 | 04 | VMESS | 2590 ms | n/a | `38.91.107.49:18000` | @filembad |
-| 40 | 04 | SS | 2674 ms | n/a | `8.220.90.125:443` | 🌐سرور 257 - Aza-14- MTSRVRS |
+| 1 | 01 | SS | 2207 ms | 0.91 Mbps | `47.91.73.73:443` | 🌐سرور 383 - Aza-14- MTSRVRS |
+| 2 | 01 | SS | 4424 ms | 0.84 Mbps | `185.164.175.81:19999` | 🌐سرور 254 - Aza-14- MTSRVRS |
+| 3 | 01 | VMESS | 7662 ms | 0.80 Mbps | `154.47.19.225:1270` | 🇦🇹 Join+Telegram:@Farah_VPN 🇦🇹 |
+| 4 | 01 | VMESS | 3896 ms | 0.73 Mbps | `188.114.96.2:443` | 🇨🇦@FreakConfig |
+| 5 | 01 | VLESS | 1350 ms | 0.57 Mbps | `104.18.2.2:80` | 🌐سرور 288 - Aza-14- MTSRVRS |
+| 6 | 01 | VLESS | 1463 ms | 0.48 Mbps | `172.66.43.130:80` | 🌐سرور 354 - Aza-14- MTSRVRS |
+| 7 | 01 | VLESS | 1200 ms | 0.41 Mbps | `104.26.10.228:80` | 🌐سرور 197 - Aza-14- MTSRVRS |
+| 8 | 01 | VLESS | 3944 ms | 0.49 Mbps | `trtn.fusetea.ir:4545` | 🌐سرور 74 - Aza-14- MTSRVRS |
+| 9 | 01 | VLESS | 8762 ms | 0.51 Mbps | `104.17.148.22:80` | 🌐سرور 226 - Aza-14- MTSRVRS |
+| 10 | 01 | VLESS | 1092 ms | 0.37 Mbps | `172.67.188.168:80` | 🌐سرور 107 - Aza-14- MTSRVRS |
+| 11 | 02 | VLESS | 1176 ms | 0.37 Mbps | `uk5c.0a0.uk:443` | 🌐سرور 214 - Aza-14- MTSRVRS |
+| 12 | 02 | SS | 2111 ms | 0.41 Mbps | `8.211.38.164:443` | 🌐سرور 168 - Aza-14- MTSRVRS |
+| 13 | 02 | VLESS | 2433 ms | 0.39 Mbps | `196.196.149.18:443` | 🌐سرور 39 - Aza-14- MTSRVRS |
+| 14 | 02 | SS | 2462 ms | 0.37 Mbps | `8.209.118.36:443` | 🌐سرور 64 - Aza-14- MTSRVRS |
+| 15 | 02 | SS | 1939 ms | 0.34 Mbps | `51.222.155.32:5003` | 🌐سرور 7 - Aza-14- MTSRVRS |
+| 16 | 02 | VMESS | 5636 ms | 0.36 Mbps | `168.110.63.247:8081` | 🇯🇵 Join+Telegram:@Farah_VPN 🇯🇵 |
+| 17 | 02 | VLESS | 12034 ms | 0.37 Mbps | `161.97.160.224:443` | 🌐سرور 142 - Aza-14- MTSRVRS |
+| 18 | 02 | VLESS | 6204 ms | 0.32 Mbps | `lt.glassgrove.cloud:443` | 🌐سرور 139 - Aza-14- MTSRVRS |
+| 19 | 02 | SS | 1577 ms | 0.23 Mbps | `149.88.107.47:19999` | 🌐سرور 15 - Aza-14- MTSRVRS |
+| 20 | 02 | SS | 3056 ms | 0.27 Mbps | `8.209.106.54:443` | 🌐سرور 179 - Aza-14- MTSRVRS |
+| 21 | 03 | SS | 6969 ms | 0.29 Mbps | `47.254.167.157:443` | 🌐سرور 302 - Aza-14- MTSRVRS |
+| 22 | 03 | SS | 2081 ms | 0.22 Mbps | `82.152.132.211:8044` | 🌐سرور 377 - Aza-14- MTSRVRS |
+| 23 | 03 | VLESS | 1023 ms | 0.12 Mbps | `104.21.57.43:80` | 🌐سرور 126 - Aza-14- MTSRVRS |
+| 24 | 03 | SS | 1105 ms | 0.11 Mbps | `172.111.38.72:19999` | 🌐سرور 346 - Aza-14- MTSRVRS |
+| 25 | 03 | VLESS | 5211 ms | 0.20 Mbps | `172.96.164.66:443` | 🌐سرور 138 - Aza-14- MTSRVRS |
+| 26 | 03 | VMESS | 2446 ms | 0.16 Mbps | `38.91.107.49:18000` | 🇺🇸237422 - ⚡️Telegram = t.me/SOSkeyNET |
+| 27 | 03 | SS | 2187 ms | 0.14 Mbps | `193.29.139.234:8080` | 🌐سرور 310 - Aza-14- MTSRVRS |
+| 28 | 03 | VMESS | 8868 ms | 0.19 Mbps | `172.67.153.127:443` | 🇨🇦@FreakConfig |
+| 29 | 03 | SS | 1064 ms | 0.04 Mbps | `141.98.101.178:443` | 🌐سرور 286 - Aza-14- MTSRVRS |
+| 30 | 03 | VLESS | 2019 ms | 0.08 Mbps | `45.15.186.177:23545` | 🌐سرور 55 - Aza-14- MTSRVRS |
+| 31 | 04 | SS | 1695 ms | 0.04 Mbps | `47.254.128.109:443` | 🌐سرور 111 - Aza-14- MTSRVRS |
+| 32 | 04 | SS | 2484 ms | 0.07 Mbps | `89.127.4.161:443` | 🌐سرور 105 - Aza-14- MTSRVRS |
+| 33 | 04 | VMESS | 7664 ms | 0.11 Mbps | `8.222.172.146:54327` | 🇸🇬 Join+Telegram:@Farah_VPN 🇸🇬 |
+| 34 | 04 | VLESS | 7440 ms | 0.08 Mbps | `185.230.136.79:49895` | 🌐سرور 157 - Aza-14- MTSRVRS |
+| 35 | 04 | SS | 7659 ms | 0.05 Mbps | `8.209.119.13:443` | 🌐سرور 82 - Aza-14- MTSRVRS |
+| 36 | 04 | SS | 949 ms | n/a | `198.100.154.175:8080` | 🌐سرور 365 - Aza-14- MTSRVRS |
+| 37 | 04 | VLESS | 1185 ms | n/a | `136.234.20.131:443` | 🌐سرور 370 - Aza-14- MTSRVRS |
+| 38 | 04 | SS | 1343 ms | n/a | `8.220.90.125:443` | 🌐سرور 338 - Aza-14- MTSRVRS |
+| 39 | 04 | SS | 2230 ms | n/a | `15.204.233.41:8882` | 🌐سرور 40 - Aza-14- MTSRVRS |
+| 40 | 04 | VLESS | 2608 ms | n/a | `2a06:98c1:3120::7:443` | 🌐سرور 124 - Aza-14- MTSRVRS |
 
 ## Subscription URLs
 
