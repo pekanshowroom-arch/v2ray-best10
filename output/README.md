@@ -1,10 +1,10 @@
 # Best V2Ray configs
 
-Last update: **2026-12-21 14:35:34 UTC**
+Last update: **2026-12-21 20:34:52 UTC**
 
 Source: <https://raw.githubusercontent.com/miladtahanian/V2RayCFGDumper/refs/heads/main/sub.txt>
 
-Scanned **200** configs, **71** responded, showing the best **40** in batches of **10**.
+Scanned **188** configs, **62** responded, showing the best **40** in batches of **10**.
 
 ## Subscription batches
 
@@ -19,46 +19,46 @@ Scanned **200** configs, **71** responded, showing the best **40** in batches of
 
 | # | Batch | Protocol | Latency | Speed | Server | Name |
 |---:|---:|---|---:|---:|---|---|
-| 1 | 01 | VLESS | 5415 ms | 0.60 Mbps | `89.40.166.7:52014` | 🌐سرور 257 - Aza-30- MTSRVRS |
-| 2 | 01 | SS | 9232 ms | 0.59 Mbps | `193.29.139.212:8080` | 🌐سرور 350 - Aza-30- MTSRVRS |
-| 3 | 01 | SS | 4431 ms | 0.57 Mbps | `217.217.212.36:19999` | 🌐سرور 332 - Aza-30- MTSRVRS |
-| 4 | 01 | SS | 3977 ms | 0.47 Mbps | `79.127.141.103:19999` | 🌐سرور 344 - Aza-30- MTSRVRS |
-| 5 | 01 | SS | 1088 ms | 0.38 Mbps | `185.122.130.9:19999` | 🌐سرور 101 - Aza-30- MTSRVRS |
-| 6 | 01 | VMESS | 3916 ms | 0.43 Mbps | `217.216.243.8:1270` | 🇩🇪@FreakConfig |
-| 7 | 01 | VLESS | 2293 ms | 0.35 Mbps | `87.120.106.147:443` | 🌐سرور 359 - Aza-30- MTSRVRS |
-| 8 | 01 | VLESS | 3294 ms | 0.35 Mbps | `star-tunn4.nuzqav.ir:2012` | 🌐سرور 189 - Aza-30- MTSRVRS |
-| 9 | 01 | SS | 9543 ms | 0.36 Mbps | `178.94.213.18:19999` | 🌐سرور 99 - Aza-30- MTSRVRS |
-| 10 | 01 | VLESS | 912 ms | 0.27 Mbps | `185.164.175.106:52014` | 🌐سرور 12 - Aza-30- MTSRVRS |
-| 11 | 02 | SS | 1398 ms | 0.29 Mbps | `185.215.132.9:19999` | 🌐سرور 227 - Aza-30- MTSRVRS |
-| 12 | 02 | SS | 2849 ms | 0.30 Mbps | `93.177.115.99:19999` | 🌐سرور 19 - Aza-30- MTSRVRS |
-| 13 | 02 | VMESS | 2260 ms | 0.28 Mbps | `31.77.118.6:11371` | @filembad |
-| 14 | 02 | SS | 990 ms | 0.22 Mbps | `185.215.132.18:19999` | 🌐سرور 8 - Aza-30- MTSRVRS |
-| 15 | 02 | VLESS | 1589 ms | 0.23 Mbps | `45.144.112.55:443` | 🌐سرور 253 - Aza-30- MTSRVRS |
-| 16 | 02 | VMESS | 8846 ms | 0.28 Mbps | `104.21.3.99:443` | 🇨🇦@FreakConfig |
-| 17 | 02 | VMESS | 3019 ms | 0.20 Mbps | `188.191.111.28:1270` | @filembad |
-| 18 | 02 | SS | 13245 ms | 0.22 Mbps | `76.9.109.81:19999` | 🌐سرور 41 - Aza-30- MTSRVRS |
-| 19 | 02 | VLESS | 4022 ms | 0.20 Mbps | `31.76.30.253:8010` | 🌐سرور 251 - Aza-30- MTSRVRS |
-| 20 | 02 | VMESS | 5154 ms | 0.20 Mbps | `173.232.182.17:1270` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
-| 21 | 03 | SS | 2008 ms | 0.17 Mbps | `79.127.184.75:19999` | 🌐سرور 339 - Aza-30- MTSRVRS |
-| 22 | 03 | VMESS | 2945 ms | 0.18 Mbps | `76.9.109.60:11371` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
-| 23 | 03 | VLESS | 1244 ms | 0.13 Mbps | `31.172.71.141:443` | 🌐سرور 184 - Aza-30- MTSRVRS |
-| 24 | 03 | VMESS | 1617 ms | 0.15 Mbps | `168.222.66.17:1270` | 🇹🇷@FreakConfig |
-| 25 | 03 | VMESS | 5358 ms | 0.18 Mbps | `172.111.146.64:80` | @IranUnlocked 🌨 ¹ |
-| 26 | 03 | VMESS | 6972 ms | 0.18 Mbps | `40.27.216.26:1270` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
-| 27 | 03 | VLESS | 5345 ms | 0.18 Mbps | `150.251.113.34:443` | 🌐سرور 52 - Aza-30- MTSRVRS |
-| 28 | 03 | SS | 1782 ms | 0.14 Mbps | `158.173.140.209:19999` | 🌐سرور 342 - Aza-30- MTSRVRS |
-| 29 | 03 | SS | 1107 ms | 0.10 Mbps | `178.93.212.72:19999` | 🌐سرور 206 - Aza-30- MTSRVRS |
-| 30 | 03 | VLESS | 853 ms | 0.07 Mbps | `leviko-fr6066.shopingggg.ir:52014` | 🌐سرور 347 - Aza-30- MTSRVRS |
-| 31 | 04 | VLESS | 2158 ms | 0.13 Mbps | `79.127.141.110:52014` | 🌐سرور 322 - Aza-30- MTSRVRS |
-| 32 | 04 | SS | 3200 ms | 0.14 Mbps | `62.169.132.9:19999` | 🌐سرور 204 - Aza-30- MTSRVRS |
-| 33 | 04 | VLESS | 2173 ms | 0.12 Mbps | `80.174.120.16:52014` | 🌐سرور 321 - Aza-30- MTSRVRS |
-| 34 | 04 | VLESS | 6293 ms | 0.15 Mbps | `leviko-lu9294.shopingggg.ir:52014` | 🌐سرور 256 - Aza-30- MTSRVRS |
-| 35 | 04 | VMESS | 7330 ms | 0.14 Mbps | `173.232.182.168:11371` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
-| 36 | 04 | VLESS | 7644 ms | 0.15 Mbps | `31.76.30.253:8010` | 🌐سرور 65 - Aza-30- MTSRVRS |
-| 37 | 04 | VMESS | 6680 ms | 0.14 Mbps | `173.232.182.42:11371` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
-| 38 | 04 | SS | 1746 ms | 0.09 Mbps | `207.210.125.9:19999` | 🌐سرور 66 - Aza-30- MTSRVRS |
-| 39 | 04 | VLESS | 3932 ms | 0.12 Mbps | `185.164.175.52:52014` | 🌐سرور 329 - Aza-30- MTSRVRS |
-| 40 | 04 | SS | 6292 ms | 0.13 Mbps | `79.127.184.90:19999` | 🌐سرور 162 - Aza-30- MTSRVRS |
+| 1 | 01 | VMESS | 1159 ms | 1.53 Mbps | `173.232.182.116:1270` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
+| 2 | 01 | VMESS | 5224 ms | 0.80 Mbps | `guanwang.awsno.com:443` | @IranUnlocked 📮 ± |
+| 3 | 01 | VLESS | 3799 ms | 0.77 Mbps | `yutrtgb.localip.ir:2087` | 🌐سرور 181 - Aza-30- MTSRVRS |
+| 4 | 01 | VMESS | 6596 ms | 0.78 Mbps | `67.220.95.3:18000` | @IranUnlocked 🔼 ² |
+| 5 | 01 | VMESS | 5186 ms | 0.64 Mbps | `40.27.216.71:1270` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
+| 6 | 01 | SS | 1776 ms | 0.54 Mbps | `8.216.9.151:5555` | 🌐سرور 339 - Aza-30- MTSRVRS |
+| 7 | 01 | SS | 779 ms | 0.37 Mbps | `40.27.216.9:19999` | 🌐سرور 15 - Aza-30- MTSRVRS |
+| 8 | 01 | SS | 1961 ms | 0.48 Mbps | `76.9.109.54:19999` | 🌐سرور 257 - Aza-30- MTSRVRS |
+| 9 | 01 | VMESS | 4450 ms | 0.51 Mbps | `173.232.182.42:11371` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
+| 10 | 01 | VLESS | 4884 ms | 0.49 Mbps | `149.40.57.135:52014` | 🌐سرور 332 - Aza-30- MTSRVRS |
+| 11 | 02 | VLESS | 1759 ms | 0.42 Mbps | `83.243.86.209:8443` | 🌐سرور 215 - Aza-30- MTSRVRS |
+| 12 | 02 | SS | 1568 ms | 0.40 Mbps | `207.210.125.9:19999` | 🌐سرور 345 - Aza-30- MTSRVRS |
+| 13 | 02 | VMESS | 3188 ms | 0.41 Mbps | `8.222.172.146:54327` | 🇸🇬 Join+Telegram:@Farah_VPN 🇸🇬 |
+| 14 | 02 | SS | 1485 ms | 0.35 Mbps | `79.127.184.90:19999` | 🌐سرور 160 - Aza-30- MTSRVRS |
+| 15 | 02 | VMESS | 2666 ms | 0.38 Mbps | `188.191.111.16:11371` | 🇧🇪 Join+Telegram:@Farah_VPN 🇧🇪 |
+| 16 | 02 | VLESS | 5448 ms | 0.40 Mbps | `31.172.71.141:443` | 🌐سرور 314 - Aza-30- MTSRVRS |
+| 17 | 02 | VLESS | 3510 ms | 0.34 Mbps | `173.232.182.142:52014` | 🌐سرور 307 - Aza-30- MTSRVRS |
+| 18 | 02 | VMESS | 5676 ms | 0.34 Mbps | `173.232.182.33:11371` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
+| 19 | 02 | VLESS | 6538 ms | 0.30 Mbps | `143.246.202.102:8010` | 🌐سرور 285 - Aza-30- MTSRVRS |
+| 20 | 02 | VMESS | 3190 ms | 0.30 Mbps | `188.191.111.56:11371` | @filembad |
+| 21 | 03 | VLESS | 1514 ms | 0.24 Mbps | `t1.melodifypath.info:20443` | 🌐سرور 137 - Aza-30- MTSRVRS |
+| 22 | 03 | VLESS | 2534 ms | 0.27 Mbps | `217.216.242.7:52014` | 🌐سرور 235 - Aza-30- MTSRVRS |
+| 23 | 03 | SS | 1143 ms | 0.17 Mbps | `185.164.175.81:19999` | 🌐سرور 138 - Aza-30- MTSRVRS |
+| 24 | 03 | VMESS | 3996 ms | 0.27 Mbps | `139.64.165.128:1270` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
+| 25 | 03 | VLESS | 3592 ms | 0.25 Mbps | `31.76.30.253:8010` | 🌐سرور 21 - Aza-30- MTSRVRS |
+| 26 | 03 | VMESS | 1804 ms | 0.18 Mbps | `69.10.173.62:1270` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
+| 27 | 03 | VLESS | 951 ms | 0.08 Mbps | `48.102.204.17:2083` | 🌐سرور 2 - Aza-30- MTSRVRS |
+| 28 | 03 | VLESS | 3329 ms | 0.21 Mbps | `82.148.230.250:443` | 🌐سرور 297 - Aza-30- MTSRVRS |
+| 29 | 03 | VLESS | 2822 ms | 0.19 Mbps | `185.222.203.16:52014` | 🌐سرور 317 - Aza-30- MTSRVRS |
+| 30 | 03 | VMESS | 2147 ms | 0.17 Mbps | `217.217.212.17:1270` | @filembad |
+| 31 | 04 | VLESS | 2519 ms | 0.17 Mbps | `45.144.112.55:443` | 🌐سرور 187 - Aza-30- MTSRVRS |
+| 32 | 04 | SS | 3586 ms | 0.18 Mbps | `158.173.197.18:19999` | 🌐سرور 251 - Aza-30- MTSRVRS |
+| 33 | 04 | VMESS | 1199 ms | 0.08 Mbps | `185.164.175.51:11371` | 🇮🇹 Join+Telegram:@Farah_VPN 🇮🇹 |
+| 34 | 04 | SS | 3182 ms | 0.17 Mbps | `40.27.216.81:19999` | 🌐سرور 240 - Aza-30- MTSRVRS |
+| 35 | 04 | VMESS | 2540 ms | 0.13 Mbps | `40.27.216.6:11371` | @filembad |
+| 36 | 04 | VLESS | 4024 ms | 0.16 Mbps | `150.251.113.34:443` | 🌐سرور 320 - Aza-30- MTSRVRS |
+| 37 | 04 | SS | 2452 ms | 0.12 Mbps | `40.27.216.54:19999` | 🌐سرور 173 - Aza-30- MTSRVRS |
+| 38 | 04 | SS | 1857 ms | 0.09 Mbps | `178.93.212.27:19999` | 🌐سرور 147 - Aza-30- MTSRVRS |
+| 39 | 04 | VMESS | 1974 ms | 0.10 Mbps | `173.232.182.80:1270` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
+| 40 | 04 | SS | 3534 ms | 0.13 Mbps | `38.114.120.191:19999` | 🌐سرور 323 - Aza-30- MTSRVRS |
 
 ## Subscription URLs
 
