@@ -1,10 +1,10 @@
 # Best V2Ray configs
 
-Last update: **2026-12-20 20:34:35 UTC**
+Last update: **2026-12-21 02:33:57 UTC**
 
 Source: <https://raw.githubusercontent.com/miladtahanian/V2RayCFGDumper/refs/heads/main/sub.txt>
 
-Scanned **235** configs, **90** responded, showing the best **40** in batches of **10**.
+Scanned **213** configs, **78** responded, showing the best **40** in batches of **10**.
 
 ## Subscription batches
 
@@ -19,46 +19,46 @@ Scanned **235** configs, **90** responded, showing the best **40** in batches of
 
 | # | Batch | Protocol | Latency | Speed | Server | Name |
 |---:|---:|---|---:|---:|---|---|
-| 1 | 01 | SS | 380 ms | 7.87 Mbps | `leviko-is1966.shopingggg.ir:19999` | 🌐سرور 135 - Aza-29- MTSRVRS |
-| 2 | 01 | VLESS | 534 ms | 8.18 Mbps | `82.153.62.188:52014` | 🌐سرور 23 - Aza-29- MTSRVRS |
-| 3 | 01 | VLESS | 607 ms | 8.21 Mbps | `leviko-be5260.shopingggg.ir:52014` | 🌐سرور 419 - Aza-29- MTSRVRS |
-| 4 | 01 | VMESS | 480 ms | 7.82 Mbps | `82.153.62.116:1270` | 🇩🇪 Join+Telegram:@Farah_VPN 🇩🇪 |
-| 5 | 01 | SS | 334 ms | 7.22 Mbps | `158.173.196.73:19999` | 🌐سرور 260 - Aza-29- MTSRVRS |
-| 6 | 01 | VMESS | 651 ms | 7.60 Mbps | `leviko-tj4084.shopingggg.ir:11371` | @filembad |
-| 7 | 01 | VMESS | 992 ms | 7.62 Mbps | `leviko-sk1622.shopingggg.ir:11371` | @filembad |
-| 8 | 01 | SS | 393 ms | 6.81 Mbps | `leviko-md6615.shopingggg.ir:19999` | 🌐سرور 79 - Aza-29- MTSRVRS |
-| 9 | 01 | VMESS | 553 ms | 7.07 Mbps | `172.111.130.6:11371` | @filembad |
-| 10 | 01 | VMESS | 580 ms | 6.98 Mbps | `leviko-eg9074.shopingggg.ir:1270` | @filembad |
-| 11 | 02 | VLESS | 4526 ms | 7.64 Mbps | `147.90.31.16:52014` | 🌐سرور 393 - Aza-29- MTSRVRS |
-| 12 | 02 | VLESS | 3051 ms | 7.50 Mbps | `a11.wufzax.ir:2087` | 🌐سرور 18 - Aza-29- MTSRVRS |
-| 13 | 02 | VMESS | 1680 ms | 7.37 Mbps | `leviko-sk5332.shopingggg.ir:1270` | @monix_shop8 🇴🇰 |
-| 14 | 02 | SS | 350 ms | 6.24 Mbps | `leviko-ee6815.shopingggg.ir:19999` | 🌐سرور 209 - Aza-29- MTSRVRS |
-| 15 | 02 | VMESS | 1050 ms | 6.99 Mbps | `leviko-bg2234.shopingggg.ir:11371` | @filembad |
-| 16 | 02 | VMESS | 1672 ms | 7.10 Mbps | `leviko-fi1385.shopingggg.ir:11371` | @filembad |
-| 17 | 02 | VMESS | 657 ms | 6.60 Mbps | `leviko-no0570.shopingggg.ir:11371` | @filembad |
-| 18 | 02 | VMESS | 1314 ms | 6.95 Mbps | `31.77.118.6:11371` | @filembad |
-| 19 | 02 | VLESS | 576 ms | 6.44 Mbps | `185.164.175.106:52014` | 🌐سرور 380 - Aza-29- MTSRVRS |
-| 20 | 02 | VMESS | 4122 ms | 7.10 Mbps | `guanwang.awsno.com:443` | @IranUnlocked 📮 ± |
-| 21 | 03 | VLESS | 666 ms | 6.50 Mbps | `95.155.131.70:52014` | 🌐سرور 128 - Aza-29- MTSRVRS |
-| 22 | 03 | VMESS | 1236 ms | 6.67 Mbps | `178.94.213.8:1270` | 🇨🇳@FreakConfig |
-| 23 | 03 | VMESS | 640 ms | 5.98 Mbps | `leviko-dk7538.shopingggg.ir:11371` | @filembad |
-| 24 | 03 | VLESS | 873 ms | 6.17 Mbps | `cdn-usa.peregrine-sub.net:25323` | 🌐سرور 153 - Aza-29- MTSRVRS |
-| 25 | 03 | VLESS | 596 ms | 5.90 Mbps | `85.208.69.43:33055` | 🌐سرور 314 - Aza-29- MTSRVRS |
-| 26 | 03 | VMESS | 572 ms | 5.81 Mbps | `82.153.62.53:1270` | 🇩🇪 Join+Telegram:@Farah_VPN 🇩🇪 |
-| 27 | 03 | VLESS | 1622 ms | 6.33 Mbps | `leviko-be1683.shopingggg.ir:52014` | 🌐سرور 111 - Aza-29- MTSRVRS |
-| 28 | 03 | VMESS | 1722 ms | 6.09 Mbps | `151.247.88.42:11371` | 🇸🇪 Join+Telegram:@Farah_VPN 🇸🇪 |
-| 29 | 03 | SS | 711 ms | 5.46 Mbps | `76.9.109.81:19999` | 🌐سرور 50 - Aza-29- MTSRVRS |
-| 30 | 03 | VMESS | 2354 ms | 5.87 Mbps | `104.21.3.99:443` | 🇨🇦@FreakConfig |
-| 31 | 04 | VLESS | 1110 ms | 5.58 Mbps | `82.148.230.250:443` | 🌐سرور 362 - Aza-29- MTSRVRS |
-| 32 | 04 | VMESS | 948 ms | 5.48 Mbps | `178.83.209.15:11371` | 🇨🇭 Join+Telegram:@Farah_VPN 🇨🇭 |
-| 33 | 04 | VLESS | 1358 ms | 5.62 Mbps | `aisplay.ais.co.th:80` | 🌐سرور 296 - Aza-29- MTSRVRS |
-| 34 | 04 | VLESS | 1571 ms | 5.60 Mbps | `72.57.78.170:443` | 🌐سرور 287 - Aza-29- MTSRVRS |
-| 35 | 04 | SS | 725 ms | 5.15 Mbps | `76.9.109.9:19999` | 🌐سرور 45 - Aza-29- MTSRVRS |
-| 36 | 04 | SS | 321 ms | 4.34 Mbps | `151.242.31.63:19999` | 🌐سرور 213 - Aza-29- MTSRVRS |
-| 37 | 04 | VLESS | 1275 ms | 5.40 Mbps | `leviko-gr9798.shopingggg.ir:52014` | 🌐سرور 109 - Aza-29- MTSRVRS |
-| 38 | 04 | VMESS | 1033 ms | 5.05 Mbps | `leviko-ch6366.shopingggg.ir:1270` | @filembad |
-| 39 | 04 | VMESS | 616 ms | 4.37 Mbps | `leviko-us0357.shopingggg.ir:1270` | @filembad |
-| 40 | 04 | SS | 1690 ms | 4.84 Mbps | `207.210.125.9:19999` | 🌐سرور 288 - Aza-29- MTSRVRS |
+| 1 | 01 | VLESS | 3256 ms | 9.30 Mbps | `104.19.229.21:2095` | 🌐سرور 62 - Aza-30- MTSRVRS |
+| 2 | 01 | VLESS | 1045 ms | 8.75 Mbps | `tajomk.co.uk:2083` | 🌐سرور 230 - Aza-30- MTSRVRS |
+| 3 | 01 | VMESS | 503 ms | 7.82 Mbps | `178.83.209.15:11371` | 🇨🇭 Join+Telegram:@Farah_VPN 🇨🇭 |
+| 4 | 01 | VMESS | 578 ms | 7.75 Mbps | `185.164.175.51:11371` | 🇮🇹 Join+Telegram:@Farah_VPN 🇮🇹 |
+| 5 | 01 | VLESS | 1323 ms | 8.08 Mbps | `82.153.62.188:52014` | 🌐سرور 96 - Aza-30- MTSRVRS |
+| 6 | 01 | VLESS | 573 ms | 7.24 Mbps | `85.208.69.43:33055` | 🌐سرور 303 - Aza-30- MTSRVRS |
+| 7 | 01 | VMESS | 556 ms | 7.20 Mbps | `178.94.213.8:1270` | 🇨🇳@FreakConfig |
+| 8 | 01 | VLESS | 520 ms | 6.99 Mbps | `195.123.221.36:443` | 🌐سرور 89 - Aza-30- MTSRVRS |
+| 9 | 01 | SS | 394 ms | 6.04 Mbps | `3.248.213.57:443` | 🌐سرور 226 - Aza-30- MTSRVRS |
+| 10 | 01 | SS | 329 ms | 5.42 Mbps | `158.173.196.73:19999` | 🌐سرور 354 - Aza-30- MTSRVRS |
+| 11 | 02 | VLESS | 552 ms | 5.86 Mbps | `188.191.111.37:52014` | 🌐سرور 37 - Aza-30- MTSRVRS |
+| 12 | 02 | SS | 321 ms | 4.89 Mbps | `151.242.31.63:19999` | 🌐سرور 138 - Aza-30- MTSRVRS |
+| 13 | 02 | SS | 541 ms | 5.49 Mbps | `93.177.115.9:19999` | 🌐سرور 18 - Aza-30- MTSRVRS |
+| 14 | 02 | VLESS | 1380 ms | 5.61 Mbps | `aisplay.ais.co.th:80` | 🌐سرور 342 - Aza-30- MTSRVRS |
+| 15 | 02 | VMESS | 513 ms | 4.93 Mbps | `185.164.175.51:11371` | 🇮🇹 Join+Telegram:@Farah_VPN 🇮🇹 |
+| 16 | 02 | VLESS | 2219 ms | 5.61 Mbps | `cdn-usa.peregrine-sub.net:25323` | 🌐سرور 61 - Aza-30- MTSRVRS |
+| 17 | 02 | VLESS | 538 ms | 4.85 Mbps | `130.12.242.106:443` | 🌐سرور 116 - Aza-30- MTSRVRS |
+| 18 | 02 | VMESS | 1050 ms | 5.29 Mbps | `173.232.182.42:11371` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
+| 19 | 02 | VMESS | 1041 ms | 5.26 Mbps | `173.232.182.33:11371` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
+| 20 | 02 | VLESS | 1293 ms | 5.30 Mbps | `173.232.182.7:52014` | 🌐سرور 213 - Aza-30- MTSRVRS |
+| 21 | 03 | VLESS | 1019 ms | 5.05 Mbps | `83.243.86.209:8443` | 🌐 به روزرسانی شده درAza-30 - 03:36 |
+| 22 | 03 | VLESS | 2725 ms | 5.38 Mbps | `191.217.215.228:2096` | 🌐سرور 56 - Aza-30- MTSRVRS |
+| 23 | 03 | VLESS | 2242 ms | 5.28 Mbps | `85.208.69.43:33055` | 🌐سرور 337 - Aza-30- MTSRVRS |
+| 24 | 03 | VLESS | 680 ms | 4.46 Mbps | `46.28.71.247:443` | 🌐سرور 53 - Aza-30- MTSRVRS |
+| 25 | 03 | VMESS | 1151 ms | 4.74 Mbps | `173.232.182.159:11371` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
+| 26 | 03 | SS | 1296 ms | 4.76 Mbps | `158.173.199.18:19999` | 🌐سرور 57 - Aza-30- MTSRVRS |
+| 27 | 03 | VLESS | 4170 ms | 4.95 Mbps | `38.107.232.36:80` | 🌐سرور 379 - Aza-30- MTSRVRS |
+| 28 | 03 | VLESS | 2524 ms | 4.70 Mbps | `185.164.175.115:52014` | 🌐سرور 363 - Aza-30- MTSRVRS |
+| 29 | 03 | VMESS | 1092 ms | 4.40 Mbps | `173.232.182.116:1270` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
+| 30 | 03 | SS | 741 ms | 4.14 Mbps | `76.9.109.9:19999` | 🌐سرور 388 - Aza-30- MTSRVRS |
+| 31 | 04 | SS | 1963 ms | 4.52 Mbps | `207.210.125.9:19999` | 🌐سرور 108 - Aza-30- MTSRVRS |
+| 32 | 04 | VMESS | 2091 ms | 4.34 Mbps | `173.232.182.78:11371` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
+| 33 | 04 | SS | 841 ms | 3.92 Mbps | `76.9.109.18:19999` | 🌐سرور 319 - Aza-30- MTSRVRS |
+| 34 | 04 | VLESS | 1126 ms | 4.07 Mbps | `173.232.182.115:52014` | 🌐سرور 404 - Aza-30- MTSRVRS |
+| 35 | 04 | VMESS | 1047 ms | 3.93 Mbps | `173.232.182.168:11371` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
+| 36 | 04 | VLESS | 3348 ms | 4.26 Mbps | `173.232.182.34:52014` | 🌐سرور 360 - Aza-30- MTSRVRS |
+| 37 | 04 | VLESS | 1945 ms | 4.13 Mbps | `195.211.98.43:443` | 🌐سرور 256 - Aza-30- MTSRVRS |
+| 38 | 04 | SS | 530 ms | 3.36 Mbps | `185.231.233.146:19999` | 🌐سرور 290 - Aza-30- MTSRVRS |
+| 39 | 04 | VLESS | 3272 ms | 4.16 Mbps | `82.148.230.250:443` | 🌐سرور 67 - Aza-30- MTSRVRS |
+| 40 | 04 | VLESS | 1511 ms | 3.87 Mbps | `89.40.166.7:52014` | 🌐سرور 270 - Aza-30- MTSRVRS |
 
 ## Subscription URLs
 
