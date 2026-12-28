@@ -1,10 +1,10 @@
 # Best V2Ray configs
 
-Last update: **2026-12-27 14:32:48 UTC**
+Last update: **2026-12-28 09:44:27 UTC**
 
 Source: <https://raw.githubusercontent.com/miladtahanian/V2RayCFGDumper/refs/heads/main/sub.txt>
 
-Scanned **145** configs, **53** responded, showing the best **40** in batches of **10**.
+Scanned **105** configs, **45** responded, showing the best **40** in batches of **10**.
 
 ## Subscription batches
 
@@ -19,46 +19,46 @@ Scanned **145** configs, **53** responded, showing the best **40** in batches of
 
 | # | Batch | Protocol | Latency | Speed | Server | Name |
 |---:|---:|---|---:|---:|---|---|
-| 1 | 01 | SS | 417 ms | 7.74 Mbps | `57.128.141.208:19999` | 🌐سرور 92 - Dey-06- MTSRVRS |
-| 2 | 01 | VMESS | 793 ms | 8.00 Mbps | `104.21.15.251:443` | @filembad |
-| 3 | 01 | SS | 450 ms | 7.30 Mbps | `34.249.98.232:443` | 🌐سرور 328 - Dey-06- MTSRVRS |
-| 4 | 01 | VLESS | 606 ms | 7.59 Mbps | `aws11-9f19.ir-learn.com:443` | 🌐سرور 156 - Dey-06- MTSRVRS |
-| 5 | 01 | VMESS | 926 ms | 7.82 Mbps | `188.114.96.1:443` | @IranUnlocked 📸 µ |
-| 6 | 01 | SS | 740 ms | 7.23 Mbps | `54.154.83.249:443` | 🌐سرور 88 - Dey-06- MTSRVRS |
-| 7 | 01 | VLESS | 2674 ms | 7.62 Mbps | `13.63.224.148:443` | 🌐سرور 384 - Dey-06- MTSRVRS |
-| 8 | 01 | VLESS | 1351 ms | 7.36 Mbps | `13.63.18.7:443` | 🌐سرور 200 - Dey-06- MTSRVRS |
-| 9 | 01 | VLESS | 3165 ms | 7.58 Mbps | `83.243.86.215:8443` | 🌐سرور 314 - Dey-06- MTSRVRS |
-| 10 | 01 | VLESS | 1267 ms | 7.14 Mbps | `ch3.skskks.top:8010` | 🌐سرور 170 - Dey-06- MTSRVRS |
-| 11 | 02 | SS | 3897 ms | 7.23 Mbps | `8.211.4.81:443` | 🌐سرور 97 - Dey-06- MTSRVRS |
-| 12 | 02 | VLESS | 3123 ms | 7.02 Mbps | `104.164.82.74:443` | 🌐سرور 116 - Dey-06- MTSRVRS |
-| 13 | 02 | VLESS | 716 ms | 6.34 Mbps | `18.169.111.171:443` | 🌐سرور 134 - Dey-06- MTSRVRS |
-| 14 | 02 | VLESS | 1702 ms | 6.67 Mbps | `aws51-d795.ir-learn.com:443` | 🌐سرور 286 - Dey-06- MTSRVRS |
-| 15 | 02 | SS | 418 ms | 5.37 Mbps | `8.209.115.219:443` | 🌐سرور 336 - Dey-06- MTSRVRS |
-| 16 | 02 | SS | 627 ms | 5.61 Mbps | `3.70.112.17:443` | 🌐سرور 269 - Dey-06- MTSRVRS |
-| 17 | 02 | SS | 815 ms | 5.57 Mbps | `52.49.158.194:443` | 🌐سرور 30 - Dey-06- MTSRVRS |
-| 18 | 02 | SS | 1739 ms | 5.82 Mbps | `34.242.86.74:443` | 🌐سرور 160 - Dey-06- MTSRVRS |
-| 19 | 02 | VMESS | 609 ms | 5.03 Mbps | `leviko-at9219.shopingggg.ir:11371` | @filembad |
-| 20 | 02 | VLESS | 696 ms | 5.05 Mbps | `196.240.4.34:443` | 🌐سرور 305 - Dey-06- MTSRVRS |
-| 21 | 03 | VMESS | 1214 ms | 5.35 Mbps | `188.114.96.2:443` | 🇨🇦@FreakConfig |
-| 22 | 03 | SS | 1231 ms | 5.04 Mbps | `13.38.107.105:443` | 🌐سرور 240 - Dey-06- MTSRVRS |
-| 23 | 03 | VLESS | 910 ms | 4.40 Mbps | `3.69.57.134:443` | 🌐سرور 61 - Dey-06- MTSRVRS |
-| 24 | 03 | VLESS | 2675 ms | 4.15 Mbps | `163.245.42.56:443` | 🌐سرور 48 - Dey-06- MTSRVRS |
-| 25 | 03 | VLESS | 1424 ms | 3.59 Mbps | `13.61.204.146:443` | 🌐سرور 256 - Dey-06- MTSRVRS |
-| 26 | 03 | VLESS | 1423 ms | 3.56 Mbps | `34.255.236.200:443` | 🌐سرور 306 - Dey-06- MTSRVRS |
-| 27 | 03 | VLESS | 1665 ms | 3.49 Mbps | `153.76.112.126:3939` | 🌐سرور 64 - Dey-06- MTSRVRS |
-| 28 | 03 | VMESS | 1812 ms | 3.21 Mbps | `54.37.131.126:80` | @filembad |
-| 29 | 03 | VLESS | 826 ms | 2.68 Mbps | `leviko-se0632.shopingggg.ir:443` | 🌐سرور 138 - Dey-06- MTSRVRS |
-| 30 | 03 | VLESS | 1200 ms | 2.30 Mbps | `aws4873-91dd.ir-learn.com:443` | 🌐سرور 275 - Dey-06- MTSRVRS |
-| 31 | 04 | VLESS | 1692 ms | 2.37 Mbps | `194.238.79.86:443` | 🌐سرور 17 - Dey-06- MTSRVRS |
-| 32 | 04 | SS | 1489 ms | 2.32 Mbps | `5.253.176.70:19999` | 🌐سرور 303 - Dey-06- MTSRVRS |
-| 33 | 04 | VLESS | 3023 ms | 2.47 Mbps | `ov-germany1.09vpn.com:80` | 🌐سرور 401 - Dey-06- MTSRVRS |
-| 34 | 04 | VLESS | 1529 ms | 1.82 Mbps | `179.253.160.51:8443` | 🌐سرور 250 - Dey-06- MTSRVRS |
-| 35 | 04 | VLESS | 1622 ms | 1.66 Mbps | `104.16.180.112:443` | 🌐سرور 4 - Dey-06- MTSRVRS |
-| 36 | 04 | VLESS | 1471 ms | 1.07 Mbps | `aws30-0e86.ir-learn.com:443` | 🌐سرور 171 - Dey-06- MTSRVRS |
-| 37 | 04 | VLESS | 1052 ms | 0.84 Mbps | `150.95.109.109:2086` | 🌐سرور 208 - Dey-06- MTSRVRS |
-| 38 | 04 | SS | 3744 ms | 1.02 Mbps | `188.130.154.46.nip.io:7341` | 🌐سرور 410 - Dey-06- MTSRVRS |
-| 39 | 04 | VLESS | 6504 ms | 1.06 Mbps | `94.241.172.107:443` | 🌐سرور 140 - Dey-06- MTSRVRS |
-| 40 | 04 | VLESS | 960 ms | 0.47 Mbps | `194.77.69.247:443` | 🌐سرور 292 - Dey-06- MTSRVRS |
+| 1 | 01 | SS | 3158 ms | 1.42 Mbps | `15.237.117.92:443` | 🌐سرور 166 - Dey-07- MTSRVRS |
+| 2 | 01 | VLESS | 929 ms | 1.30 Mbps | `arubcheck2.footballfantasyforum.com:8443` | 🌐سرور 351 - Dey-07- MTSRVRS |
+| 3 | 01 | VMESS | 4314 ms | 1.08 Mbps | `163.192.11.87:2086` | @filembad |
+| 4 | 01 | VMESS | 1403 ms | 1.01 Mbps | `188.40.20.154:443` | @filembad |
+| 5 | 01 | VLESS | 931 ms | 0.77 Mbps | `143.246.202.102:8010` | 🌐سرور 21 - Dey-07- MTSRVRS |
+| 6 | 01 | VLESS | 1956 ms | 0.76 Mbps | `15.224.250.59:443` | 🌐سرور 228 - Dey-07- MTSRVRS |
+| 7 | 01 | VMESS | 3508 ms | 0.70 Mbps | `188.114.96.2:443` | 🇨🇦@FreakConfig |
+| 8 | 01 | VLESS | 6750 ms | 0.71 Mbps | `z1.jawanmard.com:443` | 🌐سرور 56 - Dey-07- MTSRVRS |
+| 9 | 01 | SS | 561 ms | 0.49 Mbps | `89.222.112.206:19999` | 🌐سرور 349 - Dey-07- MTSRVRS |
+| 10 | 01 | SS | 1195 ms | 0.58 Mbps | `216.106.178.79:19999` | 🌐سرور 128 - Dey-07- MTSRVRS |
+| 11 | 02 | VMESS | 541 ms | 0.32 Mbps | `62.60.146.83:5050` | @filembad |
+| 12 | 02 | VLESS | 1633 ms | 0.48 Mbps | `ch3.skskks.top:8010` | 🌐سرور 260 - Dey-07- MTSRVRS |
+| 13 | 02 | VMESS | 6673 ms | 0.53 Mbps | `188.114.96.1:443` | 🇨🇦@FreakConfig |
+| 14 | 02 | VLESS | 4830 ms | 0.49 Mbps | `163.245.42.56:443` | 🌐سرور 78 - Dey-07- MTSRVRS |
+| 15 | 02 | VLESS | 9763 ms | 0.50 Mbps | `13.63.224.148:443` | 🌐سرور 113 - Dey-07- MTSRVRS |
+| 16 | 02 | SS | 4556 ms | 0.48 Mbps | `149.40.57.134:19999` | 🌐سرور 271 - Dey-07- MTSRVRS |
+| 17 | 02 | VMESS | 2098 ms | 0.36 Mbps | `66.185.30.186:1270` | @filembad |
+| 18 | 02 | VLESS | 4293 ms | 0.38 Mbps | `48.102.40.143:35947` | 🌐سرور 85 - Dey-07- MTSRVRS |
+| 19 | 02 | VLESS | 2903 ms | 0.36 Mbps | `48.102.167.68:443` | 🌐سرور 109 - Dey-07- MTSRVRS |
+| 20 | 02 | SS | 7769 ms | 0.39 Mbps | `8.216.16.102:5555` | 🌐سرور 49 - Dey-07- MTSRVRS |
+| 21 | 03 | VLESS | 4165 ms | 0.33 Mbps | `adheres-scruple.quick-cdn.net:443` | 🌐سرور 208 - Dey-07- MTSRVRS |
+| 22 | 03 | VMESS | 3051 ms | 0.30 Mbps | `104.21.3.99:443` | 🇨🇦@FreakConfig |
+| 23 | 03 | SS | 1250 ms | 0.27 Mbps | `140.150.199.42:19999` | 🌐سرور 337 - Dey-07- MTSRVRS |
+| 24 | 03 | VMESS | 1450 ms | 0.26 Mbps | `107.158.254.10:1270` | @filembad |
+| 25 | 03 | SS | 823 ms | 0.14 Mbps | `54.246.249.138:443` | 🌐سرور 347 - Dey-07- MTSRVRS |
+| 26 | 03 | VLESS | 2441 ms | 0.25 Mbps | `api.ferrin.uk:443` | 🌐سرور 209 - Dey-07- MTSRVRS |
+| 27 | 03 | SS | 780 ms | 0.13 Mbps | `66.163.123.72:19999` | 🌐سرور 2 - Dey-07- MTSRVRS |
+| 28 | 03 | VLESS | 4873 ms | 0.25 Mbps | `179.253.160.51:8443` | 🌐سرور 55 - Dey-07- MTSRVRS |
+| 29 | 03 | SS | 953 ms | 0.12 Mbps | `108.131.254.105:443` | 🌐سرور 341 - Dey-07- MTSRVRS |
+| 30 | 03 | VLESS | 5591 ms | 0.20 Mbps | `31.76.30.253:8010` | 🌐سرور 71 - Dey-07- MTSRVRS |
+| 31 | 04 | VLESS | 1450 ms | 0.13 Mbps | `196.240.4.34:443` | 🌐سرور 125 - Dey-07- MTSRVRS |
+| 32 | 04 | VLESS | 1169 ms | 0.09 Mbps | `132.243.65.76:8443` | 🌐سرور 266 - Dey-07- MTSRVRS |
+| 33 | 04 | VLESS | 5486 ms | 0.15 Mbps | `135.126.88.32:443` | 🌐سرور 57 - Dey-07- MTSRVRS |
+| 34 | 04 | VLESS | 1714 ms | 0.09 Mbps | `91.108.249.147:8080` | 🌐سرور 289 - Dey-07- MTSRVRS |
+| 35 | 04 | SS | 3000 ms | 0.11 Mbps | `156.67.120.205:51628` | 🌐سرور 4 - Dey-07- MTSRVRS |
+| 36 | 04 | SS | 2831 ms | 0.06 Mbps | `54.247.58.183:443` | 🌐سرور 277 - Dey-07- MTSRVRS |
+| 37 | 04 | VLESS | 6755 ms | 0.08 Mbps | `104.18.125.141:443` | 🌐سرور 64 - Dey-07- MTSRVRS |
+| 38 | 04 | VLESS | 6877 ms | 0.06 Mbps | `104.17.157.168:443` | 🌐سرور 100 - Dey-07- MTSRVRS |
+| 39 | 04 | SS | 928 ms | n/a | `142.202.51.22:19999` | 🌐سرور 257 - Dey-07- MTSRVRS |
+| 40 | 04 | SS | 1488 ms | n/a | `193.29.139.212:8080` | 🌐سرور 66 - Dey-07- MTSRVRS |
 
 ## Subscription URLs
 
