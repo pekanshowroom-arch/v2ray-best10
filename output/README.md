@@ -8,9 +8,9 @@ Independent scan results for each router internet link. Every subscription batch
 
 | Network | Folder | Last update (UTC) | Working / tested | Batches | Batch 1 | README |
 |---|---|---|---:|---|---|---|
-| **ADSL** — ای‌دی‌اس‌ال (سیم/PPPoE)<br>`wan_only` · `5.200.177.153` | `adsl/` | 2027-01-01T19:42:52+00:00 | 35 / 154 | 3 × 10 | [Base64](adsl/sub-01-base64.txt) · [Plain](adsl/sub-01.txt) | [ADSL](adsl/README.md) |
-| **MCI** — همراه اول (مودم بی‌سیم / wwan)<br>`wwan_only` · `37.156.154.167` | `mci/` | 2027-01-01T19:42:52+00:00 | 92 / 217 | 4 × 10 | [Base64](mci/sub-01-base64.txt) · [Plain](mci/sub-01.txt) | [MCI](mci/README.md) |
-| **Irancell** — ایرانسل (مودم کابلی / wanb)<br>`wanb_only` · `5.125.55.241` | `irancell/` | 2027-01-01T19:42:52+00:00 | 42 / 152 | 4 × 10 | [Base64](irancell/sub-01-base64.txt) · [Plain](irancell/sub-01.txt) | [Irancell](irancell/README.md) |
+| **ADSL** — ای‌دی‌اس‌ال (سیم/PPPoE)<br>`wan_only` · `5.200.177.153` | `adsl/` | 2027-01-01T20:43:11+00:00 | 37 / 153 | 3 × 10 | [Base64](adsl/sub-01-base64.txt) · [Plain](adsl/sub-01.txt) | [ADSL](adsl/README.md) |
+| **MCI** — همراه اول (مودم بی‌سیم / wwan)<br>`wwan_only` · `37.156.154.167` | `mci/` | 2027-01-01T20:43:11+00:00 | 94 / 221 | 4 × 10 | [Base64](mci/sub-01-base64.txt) · [Plain](mci/sub-01.txt) | [MCI](mci/README.md) |
+| **Irancell** — ایرانسل (مودم کابلی / wanb)<br>`wanb_only` · `5.125.55.241` | `irancell/` | 2027-01-01T20:43:11+00:00 | 52 / 142 | 4 × 10 | [Base64](irancell/sub-01-base64.txt) · [Plain](irancell/sub-01.txt) | [Irancell](irancell/README.md) |
 
 > Legacy root files (`sub_base64.txt`, `sub.txt`, `sub-*.txt`, `sub-all*.txt`, `best10.json`) mirror the **ADSL** network for backward compatibility.
 
