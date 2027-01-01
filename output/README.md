@@ -1,10 +1,10 @@
 # Best V2Ray configs
 
-Last update: **2026-12-31 14:33:09 UTC**
+Last update: **2027-01-01 02:33:42 UTC**
 
 Source: <https://raw.githubusercontent.com/miladtahanian/V2RayCFGDumper/refs/heads/main/sub.txt>
 
-Scanned **130** configs, **31** responded, showing the best **30** in batches of **10**.
+Scanned **131** configs, **39** responded, showing the best **30** in batches of **10**.
 
 ## Subscription batches
 
@@ -18,36 +18,36 @@ Scanned **130** configs, **31** responded, showing the best **30** in batches of
 
 | # | Batch | Protocol | Latency | Speed | Server | Name |
 |---:|---:|---|---:|---:|---|---|
-| 1 | 01 | VLESS | 783 ms | 4.30 Mbps | `109.176.202.7:443` | 🌐سرور 370 - Dey-10- MTSRVRS |
-| 2 | 01 | SS | 733 ms | 3.53 Mbps | `66.163.123.20:19999` | 🌐سرور 282 - Dey-10- MTSRVRS |
-| 3 | 01 | SS | 602 ms | 2.41 Mbps | `89.222.112.201:19999` | 🌐سرور 382 - Dey-10- MTSRVRS |
-| 4 | 01 | SS | 2479 ms | 2.77 Mbps | `66.163.122.95:19999` | 🌐سرور 300 - Dey-10- MTSRVRS |
-| 5 | 01 | VMESS | 7056 ms | 2.83 Mbps | `104.21.15.251:443` | 🇺🇸@FreakConfig |
-| 6 | 01 | VLESS | 7022 ms | 2.55 Mbps | `31.56.214.236:443` | 🌐سرور 360 - Dey-10- MTSRVRS |
-| 7 | 01 | VLESS | 2978 ms | 2.29 Mbps | `31.76.30.253:8010` | 🌐سرور 297 - Dey-10- MTSRVRS |
-| 8 | 01 | SS | 744 ms | 1.15 Mbps | `66.163.123.122:19999` | 🌐سرور 353 - Dey-10- MTSRVRS |
-| 9 | 01 | VLESS | 2515 ms | 1.48 Mbps | `132.243.65.76:8443` | 🌐سرور 76 - Dey-10- MTSRVRS |
-| 10 | 01 | SS | 3096 ms | 1.28 Mbps | `108.181.121.170:443` | 🌐سرور 310 - Dey-10- MTSRVRS |
-| 11 | 02 | SS | 988 ms | 0.93 Mbps | `216.106.178.79:19999` | 🌐سرور 21 - Dey-10- MTSRVRS |
-| 12 | 02 | VMESS | 1395 ms | 1.03 Mbps | `104.21.3.99:443` | 🇨🇦@FreakConfig |
-| 13 | 02 | VLESS | 1446 ms | 0.82 Mbps | `pnldir.connectads.ir:2089` | 🌐سرور 4 - Dey-10- MTSRVRS |
-| 14 | 02 | VLESS | 1710 ms | 0.60 Mbps | `143.246.202.102:8010` | 🌐سرور 235 - Dey-10- MTSRVRS |
-| 15 | 02 | SS | 1384 ms | 0.47 Mbps | `89.222.112.206:19999` | 🌐سرور 229 - Dey-10- MTSRVRS |
-| 16 | 02 | VLESS | 3365 ms | 0.63 Mbps | `fi-outgress.cdn.msemse.ru:443` | 🌐سرور 66 - Dey-10- MTSRVRS |
-| 17 | 02 | VLESS | 1387 ms | 0.22 Mbps | `15.224.250.59:443` | 🌐سرور 13 - Dey-10- MTSRVRS |
-| 18 | 02 | SS | 1270 ms | 0.10 Mbps | `51.79.85.185:8118` | 🌐سرور 71 - Dey-10- MTSRVRS |
-| 19 | 02 | SS | 577 ms | n/a | `89.222.112.194:19999` | 🌐سرور 315 - Dey-10- MTSRVRS |
-| 20 | 02 | SS | 880 ms | n/a | `169.197.140.227:19999` | 🌐سرور 343 - Dey-10- MTSRVRS |
-| 21 | 03 | VLESS | 1202 ms | n/a | `fi-outgress.cdn.msemse.ru:443` | 🌐سرور 150 - Dey-10- MTSRVRS |
-| 22 | 03 | SS | 1484 ms | n/a | `38.91.101.201:19999` | 🌐سرور 261 - Dey-10- MTSRVRS |
-| 23 | 03 | SS | 1876 ms | n/a | `8.216.9.151:5555` | 🌐سرور 355 - Dey-10- MTSRVRS |
-| 24 | 03 | VMESS | 1960 ms | n/a | `188.114.96.1:443` | 🇨🇦@FreakConfig |
-| 25 | 03 | VMESS | 2166 ms | n/a | `188.114.96.2:443` | 🇨🇦@FreakConfig |
-| 26 | 03 | SS | 2816 ms | n/a | `193.29.139.212:8080` | 🌐سرور 248 - Dey-10- MTSRVRS |
-| 27 | 03 | VLESS | 2919 ms | n/a | `152.70.58.201:443` | 🌐سرور 53 - Dey-10- MTSRVRS |
-| 28 | 03 | VLESS | 5636 ms | n/a | `zibanabz.jonsonvip.ir:3939` | 🌐سرور 87 - Dey-10- MTSRVRS |
-| 29 | 03 | VMESS | 6008 ms | n/a | `67.220.95.3:18000` | @IranUnlocked 📬 ȃ |
-| 30 | 03 | VMESS | 6923 ms | n/a | `129.154.61.196:800` | @IranUnlocked 💵 µ |
+| 1 | 01 | VLESS | 670 ms | 8.11 Mbps | `34.255.236.200:443` | 🌐سرور 284 - Dey-11- MTSRVRS |
+| 2 | 01 | VLESS | 791 ms | 8.18 Mbps | `de-tube-03.wl-hub.stre4m.net:443` | 🌐سرور 269 - Dey-11- MTSRVRS |
+| 3 | 01 | VMESS | 2145 ms | 7.24 Mbps | `guanwang.awsno.com:443` | @IranUnlocked 📮 ± |
+| 4 | 01 | VMESS | 1284 ms | 7.07 Mbps | `188.114.96.1:443` | @IranUnlocked 📸 µ |
+| 5 | 01 | VLESS | 632 ms | 5.94 Mbps | `104.224.47.158:443` | 🌐سرور 224 - Dey-11- MTSRVRS |
+| 6 | 01 | VMESS | 822 ms | 5.71 Mbps | `151.245.168.3:11371` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
+| 7 | 01 | VLESS | 1271 ms | 5.81 Mbps | `aisplay.ais.co.th:80` | 🌐سرور 259 - Dey-11- MTSRVRS |
+| 8 | 01 | SS | 969 ms | 4.97 Mbps | `185.242.5.114:19999` | 🌐سرور 8 - Dey-11- MTSRVRS |
+| 9 | 01 | SS | 847 ms | 4.89 Mbps | `82.102.31.194:19999` | 🌐سرور 93 - Dey-11- MTSRVRS |
+| 10 | 01 | SS | 835 ms | 3.47 Mbps | `79.110.53.234:19999` | 🌐سرور 168 - Dey-11- MTSRVRS |
+| 11 | 02 | VMESS | 825 ms | 3.44 Mbps | `38.86.135.159:1270` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
+| 12 | 02 | SS | 818 ms | 3.35 Mbps | `82.102.30.34:19999` | 🌐سرور 138 - Dey-11- MTSRVRS |
+| 13 | 02 | SS | 929 ms | 3.38 Mbps | `15.204.108.134:19999` | 🌐سرور 333 - Dey-11- MTSRVRS |
+| 14 | 02 | SS | 347 ms | 2.42 Mbps | `47.245.174.186:443` | 🌐سرور 48 - Dey-11- MTSRVRS |
+| 15 | 02 | SS | 375 ms | 2.48 Mbps | `51.77.144.182:8080` | 🌐سرور 160 - Dey-11- MTSRVRS |
+| 16 | 02 | VLESS | 1065 ms | 3.08 Mbps | `xray2-direct-mci1-fs-ce.freesocks.work:443` | 🌐سرور 157 - Dey-11- MTSRVRS |
+| 17 | 02 | SS | 815 ms | 2.73 Mbps | `79.110.54.178:19999` | 🌐سرور 141 - Dey-11- MTSRVRS |
+| 18 | 02 | VMESS | 3715 ms | 3.12 Mbps | `66.163.114.233:1270` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
+| 19 | 02 | VMESS | 1506 ms | 2.82 Mbps | `172.111.36.149:1270` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
+| 20 | 02 | SS | 2256 ms | 2.63 Mbps | `216.106.178.79:19999` | 🌐سرور 189 - Dey-11- MTSRVRS |
+| 21 | 03 | SS | 366 ms | 1.48 Mbps | `193.29.139.198:8080` | 🌐سرور 106 - Dey-11- MTSRVRS |
+| 22 | 03 | VMESS | 733 ms | 1.93 Mbps | `185.215.231.129:443` | @filembad |
+| 23 | 03 | SS | 633 ms | 1.63 Mbps | `15.204.247.244:443` | 🌐سرور 222 - Dey-11- MTSRVRS |
+| 24 | 03 | SS | 703 ms | 1.15 Mbps | `23.154.136.231:19999` | 🌐سرور 310 - Dey-11- MTSRVRS |
+| 25 | 03 | SS | 594 ms | 0.99 Mbps | `142.202.49.109:19999` | 🌐سرور 98 - Dey-11- MTSRVRS |
+| 26 | 03 | SS | 8098 ms | 1.57 Mbps | `51.79.85.185:8118` | 🌐سرور 100 - Dey-11- MTSRVRS |
+| 27 | 03 | SS | 631 ms | 0.79 Mbps | `172.111.36.151:19999` | 🌐سرور 218 - Dey-11- MTSRVRS |
+| 28 | 03 | VMESS | 5246 ms | 1.28 Mbps | `217.142.138.61:80` | @IranUnlocked 📴 ´ |
+| 29 | 03 | SS | 1611 ms | 0.97 Mbps | `43.173.115.131:36666` | 🌐سرور 296 - Dey-11- MTSRVRS |
+| 30 | 03 | SS | 1392 ms | 0.40 Mbps | `23.154.136.130:19999` | 🌐سرور 324 - Dey-11- MTSRVRS |
 
 ## Subscription URLs
 
