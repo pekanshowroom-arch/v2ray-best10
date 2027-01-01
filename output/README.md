@@ -1,39 +1,32 @@
-# Best V2Ray configs
+# Best V2Ray configs — networks
 
-Last update: **2027-01-01 14:33:20 UTC**
+خروجی‌های مستقل برای هر شبکهٔ اینترنت روتر. هر بستهٔ اشتراک دقیقاً ۱۰ کانفیگ دارد و فقط بسته‌های کامل ۱۰تایی منتشر می‌شوند.
 
-Source: <https://raw.githubusercontent.com/miladtahanian/V2RayCFGDumper/refs/heads/main/sub.txt>
+Independent scan results for each router internet link. Every subscription batch contains exactly 10 configs.
 
-Scanned **158** configs, **19** responded, showing the best **10** in batches of **10**.
+## Networks
 
-## Subscription batches
+| Network | Folder | Last update (UTC) | Working / tested | Batches | Batch 1 | README |
+|---|---|---|---:|---|---|---|
+| **ADSL** — ای‌دی‌اس‌ال (سیم/PPPoE)<br>`wan_only` · `5.200.177.153` | `adsl/` | 2027-01-01T19:42:52+00:00 | 35 / 154 | 3 × 10 | [Base64](adsl/sub-01-base64.txt) · [Plain](adsl/sub-01.txt) | [ADSL](adsl/README.md) |
+| **MCI** — همراه اول (مودم بی‌سیم / wwan)<br>`wwan_only` · `37.156.154.167` | `mci/` | 2027-01-01T19:42:52+00:00 | 92 / 217 | 4 × 10 | [Base64](mci/sub-01-base64.txt) · [Plain](mci/sub-01.txt) | [MCI](mci/README.md) |
+| **Irancell** — ایرانسل (مودم کابلی / wanb)<br>`wanb_only` · `5.125.55.241` | `irancell/` | 2027-01-01T19:42:52+00:00 | 42 / 152 | 4 × 10 | [Base64](irancell/sub-01-base64.txt) · [Plain](irancell/sub-01.txt) | [Irancell](irancell/README.md) |
 
-| Batch | Configs | Ranks | Base64 file | Plain file |
-|---:|---:|---|---|---|
-| 01 | 10 | 1-10 | `sub-01-base64.txt` | `sub-01.txt` |
+> Legacy root files (`sub_base64.txt`, `sub.txt`, `sub-*.txt`, `sub-all*.txt`, `best10.json`) mirror the **ADSL** network for backward compatibility.
 
-## Selected configs
+## Raw subscription URLs (Base64)
 
-| # | Batch | Protocol | Latency | Speed | Server | Name |
-|---:|---:|---|---:|---:|---|---|
-| 1 | 01 | VMESS | 581 ms | 7.53 Mbps | `95.177.87.58:1270` | 🇦🇹 Join+Telegram:@Farah_VPN 🇦🇹 |
-| 2 | 01 | VLESS | 1334 ms | 7.89 Mbps | `plcdn-a2.msemse.ru:443` | 🌐سرور 348 - Dey-11- MTSRVRS |
-| 3 | 01 | VLESS | 1562 ms | 6.12 Mbps | `de-tube-02.wl-hub.stre4m.net:443` | 🌐سرور 211 - Dey-11- MTSRVRS |
-| 4 | 01 | VMESS | 804 ms | 4.52 Mbps | `151.245.168.3:11371` | 🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸 |
-| 5 | 01 | VLESS | 9958 ms | 3.65 Mbps | `aisplay.ais.co.th:80` | 🌐سرور 41 - Dey-11- MTSRVRS |
-| 6 | 01 | SS | 399 ms | 1.92 Mbps | `34.247.66.20:443` | 🌐سرور 258 - Dey-11- MTSRVRS |
-| 7 | 01 | VLESS | 1011 ms | 1.73 Mbps | `9.247.23.209:443` | 🌐سرور 270 - Dey-11- MTSRVRS |
-| 8 | 01 | SS | 673 ms | 0.52 Mbps | `172.111.36.151:19999` | 🌐سرور 256 - Dey-11- MTSRVRS |
-| 9 | 01 | VMESS | 601 ms | 0.15 Mbps | `67.220.95.3:18000` | @IranUnlocked 📬 ȃ |
-| 10 | 01 | VMESS | 614 ms | 0.15 Mbps | `67.220.95.3:18000` | @IranUnlocked 🌳 ² |
+| Network | Batch 1 (router) | All selected | Folder |
+|---|---|---|---|
+| ADSL | <https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/adsl/sub_base64.txt> | <https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/adsl/sub-all-base64.txt> | <https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/adsl/> |
+| MCI | <https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/mci/sub_base64.txt> | <https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/mci/sub-all-base64.txt> | <https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/mci/> |
+| Irancell | <https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/irancell/sub_base64.txt> | <https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/irancell/sub-all-base64.txt> | <https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/irancell/> |
 
-## Subscription URLs
+## Notes
 
-- `sub_base64.txt` / `sub-01-base64.txt` - batch 1 (best configs, recommended for the router)
-- `sub-02-base64.txt`, `sub-03-base64.txt`, ... - the next batches, 10 configs each
-- `sub-all-base64.txt` - every selected config in one subscription
-- `sub.txt`, `sub-01.txt`, `sub-02.txt`, ... - the same batches as plain links
-
-Use the **raw** GitHub URL of one of these files in your router. The repository is updated automatically by the scanner.
+- Batch 1 (`sub_base64.txt` / `sub-01-base64.txt`) is the best 10 configs for that network.
+- Each batch file contains exactly 10 configs; only complete batches are published.
+- If raw GitHub is blocked, prefix a raw URL with `https://gh-proxy.org/`.
+- The repository is updated automatically by the scanner.
 
 > This file is generated automatically. Do not edit it by hand.
