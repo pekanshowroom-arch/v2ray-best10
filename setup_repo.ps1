@@ -7,8 +7,8 @@
 #   powershell -NoProfile -ExecutionPolicy Bypass -File .\setup_repo.ps1
 #   powershell -NoProfile -ExecutionPolicy Bypass -File .\setup_repo.ps1 -RepoName my-configs
 #
-# The repository must be public: PassWall 2 cannot send a GitHub token when it
-# downloads a raw subscription file.
+# The repository must be public: clients cannot send a GitHub token when they
+# download a raw subscription file.
 
 [CmdletBinding()]
 param(
@@ -109,7 +109,7 @@ if (-not $remoteUrl) {
 
     if (-not $repoExists) {
         Write-Host 'Creating the GitHub repository ...' -ForegroundColor Cyan
-        & gh repo create $fullName --public --description 'Automatically refreshed best V2Ray configs for PassWall 2'
+        & gh repo create $fullName --public --description 'Automatically refreshed best V2Ray configs for ADSL, MCI and Irancell links'
         if ($LASTEXITCODE -ne 0) { Fail 'gh repo create failed.' }
     } else {
         Write-Host "Repository $fullName already exists; adding it as origin." -ForegroundColor Yellow
@@ -138,13 +138,15 @@ $base = "https://raw.githubusercontent.com/$fullName/refs/heads/$Branch/output"
 Write-Host ''
 Write-Host '=== Published ===' -ForegroundColor Green
 Write-Host ''
-Write-Host 'PassWall 2 subscription URL (base64, recommended):'
-Write-Host "  $base/sub_base64.txt" -ForegroundColor Cyan
+Write-Host 'Per-network subscription URLs (base64, batch 1):'
+Write-Host "  ADSL     : $base/adsl/sub_base64.txt" -ForegroundColor Cyan
+Write-Host "  MCI      : $base/mci/sub_base64.txt" -ForegroundColor Cyan
+Write-Host "  Irancell : $base/irancell/sub_base64.txt" -ForegroundColor Cyan
 Write-Host ''
-Write-Host 'Plain links (fallback):'
-Write-Host "  $base/sub.txt"
+Write-Host 'Legacy root alias (mirrors ADSL):'
+Write-Host "  $base/sub_base64.txt"
 Write-Host ''
 Write-Host 'Repository:'
 Write-Host "  https://github.com/$fullName"
 Write-Host ''
-Write-Host 'Copy the base64 URL into PassWall 2 as a node subscription.'
+Write-Host 'Output folders are created by the scanner after the first full scan.'

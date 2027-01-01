@@ -225,7 +225,7 @@ def _build_stream(
     if security == "tls":
         # Do not silently add allowInsecure here.  The published share link
         # would not contain that option, so a node that only passed because we
-        # disabled certificate checks might fail in PassWall.  Honour only the
+        # disabled certificate checks might fail in clients.  Honour only the
         # explicit option from the source link.
         if not sni and host_header and not _is_ip(host_header):
             sni = host_header

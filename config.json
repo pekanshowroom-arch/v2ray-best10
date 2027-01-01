@@ -28,6 +28,69 @@
   ],
   "xray_path": "bin/xray.exe",
   "output_dir": "output",
+  "legacy_root_network": "adsl",
+  "legacy_root_mirror": true,
+  "networks": [
+    {
+      "id": "adsl",
+      "label": "ADSL",
+      "label_fa": "ای‌دی‌اس‌ال (سیم/PPPoE)",
+      "policy": "wan_only",
+      "interface": "wan",
+      "transport": "Ethernet / PPPoE (wan)",
+      "folder": "adsl"
+    },
+    {
+      "id": "mci",
+      "label": "MCI",
+      "label_fa": "همراه اول (مودم بی‌سیم / wwan)",
+      "policy": "wwan_only",
+      "interface": "wwan",
+      "transport": "Wireless / wwan (Hamrah-e-Aval / MCI)",
+      "folder": "mci",
+      "enabled": true,
+      "concurrency": 8,
+      "speed_timeout": 10.0,
+      "speed_bytes": 1000000,
+      "min_speed_bytes": 16000
+    },
+    {
+      "id": "irancell",
+      "label": "Irancell",
+      "label_fa": "ایرانسل (مودم کابلی / wanb)",
+      "policy": "wanb_only",
+      "interface": "wanb",
+      "transport": "Cable / wanb (lan1)",
+      "folder": "irancell",
+      "enabled": true,
+      "concurrency": 8,
+      "speed_timeout": 10.0,
+      "speed_bytes": 1000000,
+      "min_speed_bytes": 16000
+    }
+  ],
+  "router": {
+    "enabled": true,
+    "host": "192.168.31.1",
+    "port": 22,
+    "user": "root",
+    "key_path": "~/.ssh/configscaner_router",
+    "ssh_path": "ssh",
+    "rule": "pin_host_112",
+    "default_policy": "adsl_failover",
+    "settle_seconds": 2.0,
+    "verify_attempts": 8,
+    "verify_delay_seconds": 1.5,
+    "verify_urls": [
+      "https://icanhazip.com",
+      "https://ipv4.icanhazip.com"
+    ],
+    "verify_timeout": 8.0,
+    "connect_timeout": 10,
+    "command_timeout": 30.0,
+    "strict_host_key_checking": "accept-new",
+    "restore_retries": 3
+  },
   "git": {
     "enabled": true,
     "branch": "main",

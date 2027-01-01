@@ -1,68 +1,101 @@
-# اسکنر کانفیگ V2Ray برای PassWall 2
+# اسکنر کانفیگ V2Ray برای سه اینترنت روتر
 
 این پروژه اشتراک عمومی
 [V2RayCFGDumper](https://github.com/miladtahanian/V2RayCFGDumper)
-را دانلود می‌کند، تک‌تک کانفیگ‌ها را با **هستهٔ واقعی Xray** از روی اینترنت همین کامپیوتر تست می‌کند،
-بهترین کانفیگ‌های سالم را انتخاب می‌کند و در قالب **بسته‌های ۱۰تایی** در یک مخزن GitHub منتشر می‌کند.
+را یک‌بار دانلود می‌کند و سپس **هر خط اینترنت روتر را جداگانه و مستقل** اسکن می‌کند:
 
-روتر فقط بستهٔ اول (بهترین ۱۰ کانفیگ) را دریافت می‌کند و بسته‌های بعدی برای دستگاه‌های دیگر استفاده می‌شوند.
-اسکن سنگین روی کامپیوتر انجام می‌شود و هیچ اسکنی روی روتر اجرا نمی‌شود.
+| شبکه | مسیر روتر | سیاست mwan3 | پوشهٔ خروجی |
+|---|---|---|---|
+| **ADSL** (سیم/PPPoE) | `wan` | `wan_only` | `output/adsl/` |
+| **MCI / همراه اول** (مودم بی‌سیم) | `wwan` | `wwan_only` | `output/mci/` |
+| **Irancell / ایرانسل** (مودم کابلی) | `wanb` | `wanb_only` | `output/irancell/` |
+
+برای هر شبکه، کانفیگ‌ها از روی همان اینترنت تست می‌شوند و نتیجهٔ همان شبکه به‌صورت مستقل
+منتشر می‌شود. **اشتراک مشترک یا اشتراکی از کانفیگ‌های موفق در همهٔ شبکه‌ها ساخته نمی‌شود.**
+هر شبکه خروجی مخصوص خودش را دارد و بهترین ۱۰ کانفیگ آن شبکه در بستهٔ اول قرار می‌گیرد.
+
+هر بستهٔ اشتراک **دقیقاً ۱۰ کانفیگ** دارد. با تنظیمات پیش‌فرض، برای هر شبکه تا **۴ بستهٔ ۱۰تایی**
+(۴۰ کانفیگ) منتشر می‌شود و فقط بسته‌های کامل ۱۰تایی منتشر می‌شوند؛ باقی‌ماندهٔ کمتر از ۱۰ کنار
+گذاشته می‌شود. بستهٔ اول برای روتر است و بسته‌های بعدی برای دستگاه‌های دیگر.
+
+اسکن سنگین روی همین کامپیوتر ویندوز انجام می‌شود. اسکنر برای هر شبکه سیاست mwan3 مربوط به
+IP همین کامپیوتر را روی روتر عوض می‌کند، تست‌ها را انجام می‌دهد و در پایان سیاست پیش‌فرض
+(`adsl_failover`) را برمی‌گرداند. روتر فقط فایل اشتراک نهایی را دانلود می‌کند و هیچ اسکنی روی
+روتر اجرا نمی‌شود.
 
 ---
 
 ## خروجی‌ها
 
-| فایل | کاربرد |
-|---|---|
-| `output/sub_base64.txt` | بستهٔ اول (بهترین ۱۰ کانفیگ) — **پیشنهادی برای PassWall 2 روتر** |
-| `output/sub-01-base64.txt` … `sub-04-base64.txt` | بسته‌های ۱۰تایی Base64؛ هر دستگاه یک بسته |
-| `output/sub-all-base64.txt` | همهٔ کانفیگ‌های انتخاب‌شده در یک اشتراک |
-| `output/sub.txt` | لینک‌های سادهٔ بستهٔ اول |
-| `output/sub-01.txt` … `sub-04.txt` | لینک‌های سادهٔ هر بسته |
-| `output/best10.json` | اطلاعات کامل تست‌ها و فهرست بسته‌ها |
-| `output/README.md` | جدول وضعیت آخرین اسکن |
-
-نام هر کانفیگ بعد از تست به شکل زیر بازنویسی می‌شود:
+ساختار پوشهٔ `output/`:
 
 ```text
-01 | VLESS | 420ms | 12.4Mbps | نام اصلی
+output/
+├── README.md                  # فهرست وضعیت هر سه شبکه + آدرس‌های خام
+├── adsl/                      # خروجی مستقل ADSL
+│   ├── sub_base64.txt         # بستهٔ اول (بهترین ۱۰ کانفیگ) — Base64
+│   ├── sub-01-base64.txt … sub-04-base64.txt
+│   ├── sub-01.txt … sub-04.txt
+│   ├── sub.txt / sub-all.txt / sub-all-base64.txt
+│   ├── best10.json            # آمار، شبکه، IP خروجی و فهرست کامل
+│   └── README.md
+├── mci/                       # همان ساختار، مستقل برای همراه اول
+└── irancell/                  # همان ساختار، مستقل برای ایرانسل
 ```
 
-شماره‌ها سراسری‌اند: بستهٔ اول `01` تا `10`، بستهٔ دوم `11` تا `20` و به همین ترتیب.
+فایل‌های ریشهٔ `output/` (مثل `output/sub_base64.txt`، `output/sub-02-base64.txt` و
+`output/best10.json`) فقط برای **سازگاری با اشتراک قدیمی روتر** نگه داشته می‌شوند و آینهٔ
+خروجی **ADSL** هستند. خروجی مستقل هر شبکه همیشه در پوشهٔ خودش قرار دارد.
+
+نام هر کانفیگ بعد از تست شامل نام شبکه هم می‌شود:
+
+```text
+01 | ADSL | VLESS | 420ms | 12.4Mbps | نام اصلی
+01 | MCI | VLESS | 520ms | 4.2Mbps | نام اصلی
+01 | Irancell | VLESS | 480ms | 6.1Mbps | نام اصلی
+```
+
+شماره‌ها در هر شبکه جداگانه‌اند: بستهٔ اول `01` تا `10`، بستهٔ دوم `11` تا `20` و به همین ترتیب.
+
+---
 
 ## آدرس اشتراک آماده
 
-بستهٔ اول (بهترین ۱۰ کانفیگ) برای PassWall 2 روتر:
+آدرس‌های خام GitHub (شاخهٔ `main`):
+
+| شبکه | بستهٔ اول (Base64) | همهٔ کانفیگ‌ها | همهٔ بسته‌ها (پوشه) |
+|---|---|---|---|
+| ADSL | `https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/adsl/sub_base64.txt` | `.../output/adsl/sub-all-base64.txt` | `.../output/adsl/` |
+| MCI | `https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/mci/sub_base64.txt` | `.../output/mci/sub-all-base64.txt` | `.../output/mci/` |
+| Irancell | `https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/irancell/sub_base64.txt` | `.../output/irancell/sub-all-base64.txt` | `.../output/irancell/` |
+
+بسته‌های دوم تا چهارم هر شبکه (فقط شمارهٔ بسته را عوض کنید؛ `02` تا `04`):
+
+```text
+https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/adsl/sub-02-base64.txt
+https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/mci/sub-02-base64.txt
+https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/irancell/sub-02-base64.txt
+```
+
+آینهٔ قدیمی ریشه (ADSL):
 
 ```text
 https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/sub_base64.txt
 ```
 
-بسته‌های بعدی برای دستگاه‌های دیگر (فقط شمارهٔ بسته را عوض کنید):
+اگر روتر یا دستگاه به GitHub خام دسترسی ندارد (مثلاً به‌روزرسانی اشتراک با timeout متوقف
+می‌شود)، آدرس `gh-proxy.org` را جلوی کل آدرس خام بگذارید:
 
 ```text
-https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/sub-02-base64.txt
-https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/sub-03-base64.txt
-https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/sub-04-base64.txt
+https://gh-proxy.org/https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/adsl/sub_base64.txt
+https://gh-proxy.org/https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/mci/sub_base64.txt
+https://gh-proxy.org/https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/irancell/sub_base64.txt
 ```
 
-همهٔ کانفیگ‌ها در یک اشتراک:
+الگوی کلی (برای بسته‌های دیگر `sub-02-base64.txt` تا `sub-04-base64.txt`):
 
 ```text
-https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/sub-all-base64.txt
-```
-
-اگر روتر یا دستگاه به GitHub خام دسترسی ندارد (مثلاً به‌روزرسانی اشتراک با timeout متوقف می‌شود)،
-آینهٔ `gh-proxy.org` را جلوی آدرس بگذارید:
-
-```text
-https://gh-proxy.org/https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/sub_base64.txt
-```
-
-اگر نام کاربری یا نام مخزن را تغییر دادید، الگوی کلی این است:
-
-```text
-https://raw.githubusercontent.com/<USER>/<REPO>/refs/heads/main/output/sub-02-base64.txt
+https://raw.githubusercontent.com/<USER>/<REPO>/refs/heads/main/output/<NETWORK>/sub-01-base64.txt
 ```
 
 ---
@@ -73,8 +106,11 @@ https://raw.githubusercontent.com/<USER>/<REPO>/refs/heads/main/output/sub-02-ba
 - Python **3.11 یا جدیدتر**
 - Git
 - GitHub CLI (`gh`)
-- اینترنت در زمان اسکن
-- کامپیوتر در زمان اجرای اسکن روشن باشد (یا اسکن بعدی هنگام روشن شدن انجام شود)
+- Xray-core **v25.12.8** (توسط `setup.ps1` نصب می‌شود)
+- دسترسی SSH بدون رمز به روتر OpenWrt (`192.168.31.1`) با کلید
+  `%USERPROFILE%\.ssh\configscaner_router`
+- فعال بودن mwan3 روی روتر با سیاست‌های `wan_only`، `wwan_only`، `wanb_only` و
+  `adsl_failover`
 
 نصب سریع پیش‌نیازهای ویندوز:
 
@@ -85,6 +121,10 @@ winget install GitHub.cli
 ```
 
 بعد از نصب، یک ترمینال جدید باز کنید تا `python` و `gh` در PATH شناخته شوند.
+
+> **نسخهٔ Xray:** روی `v25.12.8` ثابت است؛ نسخه‌های ۲۶ گزینهٔ `allowInsecure` را حذف کرده‌اند
+> و بخش زیادی از کانفیگ‌های عمومی به آن وابسته‌اند. اسکنر به‌صورت خودکار `allowInsecure` را
+> به کانفیگ‌ها اضافه نمی‌کند.
 
 ---
 
@@ -103,10 +143,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 3. Xray-core نسخهٔ `v25.12.8` را در `bin/xray.exe` قرار می‌دهد.
 4. یک اسکن اولیه انجام می‌دهد (با `-SkipScan` می‌توانید این مرحله را رد کنید).
 
-> چرا نسخهٔ ۲۵؟ چون نسخهٔ ۲۶ گزینهٔ `allowInsecure` را حذف کرده و بخش زیادی از کانفیگ‌های عمومی به آن وابسته‌اند.
-
-اگر دانلود مستقیم GitHub در شبکهٔ شما قطع می‌شود، `bootstrap.py` به‌طور خودکار از آینه‌های
-`ghproxy.net` و `gh-proxy.com` استفاده می‌کند. برای دانلود مجدد:
+اگر دانلود مستقیم GitHub قطع می‌شود، `bootstrap.py` از آینه‌های `ghproxy.net` و
+`gh-proxy.com` استفاده می‌کند. برای دانلود مجدد:
 
 ```powershell
 .\.venv\Scripts\python.exe bootstrap.py --force
@@ -134,16 +172,114 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup_repo.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup_repo.ps1 -RepoName my-v2ray-configs
 ```
 
-در پایان، آدرس خام `sub_base64.txt` را چاپ می‌کند؛ همان را در PassWall 2 وارد کنید.
+در پایان، آدرس‌های خام هر سه شبکه و آدرس قدیمی ریشه چاپ می‌شوند.
 
-> مخزن باید **عمومی** باشد. PassWall نمی‌تواند توکن GitHub را برای دریافت فایل خام بفرستد.
-> پس همهٔ ۱۰ کانفیگ برای همه قابل مشاهده خواهند بود. کانفیگ خصوصی یا حساس در این پروژه قرار ندهید.
+> مخزن باید **عمومی** باشد، چون کلاینت‌ها هنگام دریافت فایل خام توکن GitHub نمی‌فرستند.
+> پس همهٔ کانفیگ‌ها برای همه قابل مشاهده خواهند بود. کانفیگ خصوصی یا حساس در این پروژه قرار
+> ندهید.
+
+---
+
+## کنترل روتر با SSH
+
+اسکنر برای تغییر اینترنت خروجی خودش، سیاست mwan3 قاعدهٔ `pin_host_112` را عوض می‌کند.
+این قاعده فقط ترافیک IP کامپیوتر اسکنر (`192.168.31.112`) را هدف می‌گیرد و تنظیمات بقیهٔ
+دستگاه‌های LAN یا سیاست پیش‌فرض روتر را تغییر نمی‌دهد.
+
+کلید SSH باید بدون رمز روی روتر مجاز باشد:
+
+```powershell
+ssh -i "$env:USERPROFILE\.ssh\configscaner_router" root@192.168.31.1 "uci -q get mwan3.pin_host_112.use_policy"
+```
+
+خروجی باید نام یکی از سیاست‌ها (مثلاً `adsl_failover`) باشد. اگر کلید وجود ندارد:
+
+```powershell
+ssh-keygen -t ed25519 -f "$env:USERPROFILE\.ssh\configscaner_router"
+Get-Content "$env:USERPROFILE\.ssh\configscaner_router.pub"
+```
+
+محتوای کلید عمومی را در `/etc/dropbear/authorized_keys` روتر (از LuCI یا SSH فعلی) اضافه کنید.
+مسیر کلید، کاربر، پورت، قاعده و سیاست پیش‌فرض در `config.json` بخش `router` قابل تغییر است.
+
+رفتار اسکنر:
+
+1. قبل از شروع، سیاست پیش‌فرض (`adsl_failover`) و خروجی اینترنت را بررسی و برقرار می‌کند.
+2. منبع کانفیگ‌ها را یک‌بار با اینترنت پیش‌فرض دانلود می‌کند.
+3. برای هر شبکه، سیاست همان شبکه را روی قاعدهٔ `pin_host_112` قرار می‌دهد و بعد از
+   `mwan3 reload` وضعیت interface و IP خروجی عمومی را بررسی می‌کند.
+4. تست‌های آن شبکه را کاملاً مستقل انجام می‌دهد.
+5. در پایان هر شبکه (و همچنین در خطا یا توقف) سیاست `adsl_failover` را با چند بار تلاش
+   برمی‌گرداند.
+6. فقط بعد از اطمینان از برگشت سیاست پیش‌فرض، خروجی‌ها را می‌نویسد و یک‌بار در GitHub
+   منتشر می‌کند.
+
+> هنگام اسکن، WiFi 2 ویندوز باید فقط به مودم ADSL برای مدیریت وصل باشد و اینترنت اصلی
+> ویندوز از Ethernet به روتر بیاید. مسیر پیش‌فرض ویندوز نباید از مودم‌های موبایل عبور کند؛
+> در غیر این صورت سیاست mwan3 روی ترافیک اسکنر اثر ندارد. `metric` اتصال Ethernet باید
+> کمتر از WiFi باشد.
+
+سیاست‌های mwan3 مورد نیاز روی روتر:
+
+| شبکه | Policy | Interface |
+|---|---|---|
+| ADSL | `wan_only` | `wan` |
+| MCI | `wwan_only` | `wwan` |
+| Irancell | `wanb_only` | `wanb` |
+| پیش‌فرض/بازگشت | `adsl_failover` | — |
+
+---
+
+## اجرای دستی
+
+ساده‌ترین راه استفاده از `run.cmd` است (نیازی به تغییر Execution Policy ندارد):
+
+```text
+run.cmd                    # اسکن کامل هر سه شبکه + انتشار در GitHub
+run.cmd --no-push          # اسکن کامل و نوشتن فایل‌ها، بدون push
+run.cmd --network adsl     # فقط ADSL
+run.cmd --network mci      # فقط MCI (همراه اول)
+run.cmd --network irancell # فقط ایرانسل
+run.cmd --network mci,irancell
+run.cmd --limit 30 --network mci --no-push   # تست سریع یک شبکه
+```
+
+اگر مستقیم با PowerShell اجرا می‌کنید:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1 --no-push
+powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1 --network adsl --limit 20 --no-push
+```
+
+گزینه‌های مفید:
+
+```text
+--network <ID>         انتخاب شبکه: adsl، mci، irancell (تکرارشدنی یا با کاما)
+--no-router-control    بدون تغییر سیاست mwan3 روتر (فقط با اینترنت فعلی)
+--source <URL>         تغییر آدرس اشتراک مبدأ
+--protocols vless,vmess,trojan,ss
+--limit <N>            فقط N کانفیگ اول (تست سریع)
+--top 10               تعداد کانفیگ در هر بسته
+--batches 4            تعداد بسته‌های هر شبکه
+--concurrency 8        تعداد تست هم‌زمان Xray
+--xray <PATH>          مسیر دیگر برای Xray
+--no-prefilter         رد کردن فیلتر سریع TCP
+--no-push              نوشتن خروجی بدون commit/push
+--keep-runtime         نگه‌داشتن فایل‌های موقت Xray
+--verbose / -v         لاگ کامل
+```
+
+بدون `--network`، همهٔ شبکه‌های `enabled` در `config.json` به ترتیب اسکن می‌شوند. اگر یک
+شبکه خطا بدهد، بقیهٔ شبکه‌ها ادامه پیدا می‌کنند، خروجی شبکه‌های موفق منتشر می‌شود و اسکنر
+با کد خطای غیرصفر (`3`) تمام می‌شود. اگر هیچ شبکه‌ای موفق نشود، خروجی‌های قبلی دست نمی‌خورند.
+
+لاگ هر اجرا در `logs/scan-YYYYMMDD-HHMMSS.log` ذخیره می‌شود.
 
 ---
 
 ## زمان‌بندی خودکار
 
-برای اجرای خودکار هر ۶ ساعت:
+برای اجرای خودکار هر ۶ ساعت (همهٔ شبکه‌ها):
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install_task.ps1 -RunNow
@@ -152,6 +288,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install_task.ps1 -RunNow
 - زمان‌های اجرا: `00:00`، `06:00`، `12:00`، `18:00`
 - اگر کامپیوتر در آن زمان خاموش باشد، اسکن هنگام روشن شدن بعدی انجام می‌شود.
 - تسک با اکانت کاربر فعلی و فقط وقتی کاربر logged on باشد اجرا می‌شود.
+- محدودیت زمانی هر اجرا ۲ ساعت است.
 
 بررسی وضعیت:
 
@@ -176,41 +313,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install_task.ps1 -Interval
 
 ---
 
-## اجرای دستی
-
-ساده‌ترین راه استفاده از `run.cmd` است (نیازی به تغییر Execution Policy ندارد):
-
-```text
-run.cmd                    # اسکن کامل + انتشار در GitHub
-run.cmd --no-push          # اسکن و نوشتن فایل‌ها، بدون push
-run.cmd --limit 20         # فقط ۲۰ کانفیگ اول (تست سریع)
-run.cmd --batches 2        # دو بستهٔ ۱۰تایی (۲۰ کانفیگ) منتشر کن
-run.cmd --top 10 -v        # ۱۰ کانفیگ در هر بسته + لاگ کامل
-```
-
-اگر مستقیم با PowerShell اجرا می‌کنید، دسترسی اجرای اسکریپت را موقتاً باز کنید:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1 --no-push
-```
-
-گزینه‌های مفید دیگر:
-
-```text
---source <URL>        تغییر آدرس اشتراک مبدأ
---protocols vless,vmess,trojan,ss
---top 10              تعداد کانفیگ در هر بسته
---batches 4           تعداد بسته‌های اشتراک
---concurrency 8       تعداد تست هم‌زمان
---xray <PATH>         مسیر دیگر برای Xray
---no-prefilter        رد کردن فیلتر سریع TCP
---keep-runtime        نگه‌داشتن فایل‌های موقت Xray
-```
-
-لاگ هر اجرا در `logs/scan-YYYYMMDD-HHMMSS.log` ذخیره می‌شود.
-
----
-
 ## تنظیمات
 
 فایل `config.json` را می‌توانید ویرایش کنید. مهم‌ترین کلیدها:
@@ -218,204 +320,158 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1 --no-push
 | کلید | پیش‌فرض | توضیح |
 |---|---:|---|
 | `top_n` | `10` | تعداد کانفیگ در هر بستهٔ اشتراک |
-| `batch_count` | `4` | تعداد بسته‌های ۱۰تایی (پیش‌فرض ۴ بسته = ۴۰ کانفیگ) |
+| `batch_count` | `4` | تعداد بسته‌های هر شبکه (۴ بسته = ۴۰ کانفیگ) |
 | `max_per_host` | `2` | حداکثر کانفیگ از هر سرور برای تنوع |
 | `min_speed_mbps` | `0.3` | حداقل سرعت مطلوب برای اولویت‌دهی |
 | `concurrency` | `10` | تعداد تست هم‌زمان Xray |
 | `speed_timeout` | `12` | حداکثر زمان تست سرعت (ثانیه) |
 | `speed_bytes` | `2000000` | حجم دانلود تست سرعت |
 | `prefilter` | `true` | فیلتر سریع TCP قبل از اجرای Xray |
+| `legacy_root_network` | `"adsl"` | شبکه‌ای که در ریشهٔ `output/` آینه می‌شود |
+| `legacy_root_mirror` | `true` | نگه‌داشتن آینهٔ قدیمی ریشه برای سازگاری |
 | `git.enabled` | `true` | انتشار خودکار در GitHub |
-| `source_urls` | `[]` | آدرس‌های جایگزین برای دانلود منبع؛ به ترتیب، پیش از `source_url` امتحان می‌شوند |
+| `source_urls` | `[]` | آدرس‌های جایگزین دانلود منبع؛ قبل از `source_url` امتحان می‌شوند |
 
-مقدار `min_speed_mbps` فقط **اولویت** است؛ اگر تعداد کانفیگ‌های سریع کم باشد، از کانفیگ‌های
-کندتر هم برای پر کردن بسته‌ها استفاده می‌شود.
+### شبکه‌ها
 
-تعداد کل کانفیگ‌ها برابر `top_n × batch_count` است. با پیش‌فرض‌ها، ۴۰ کانفیگ در ۴ بستهٔ
-۱۰تایی منتشر می‌شود. اگر تعداد کانفیگ‌های سالم کمتر از این عدد باشد، فقط بسته‌های **کامل ۱۰تایی**
-منتشر می‌شوند و باقی‌مانده کنار گذاشته می‌شود؛ مثلاً ۳۴ کانفیگ سالم به ۳ بستهٔ ۱۰تایی تبدیل می‌شود.
-اگر حتی ۱۰ کانفیگ سالم نباشد، اسکنر خروجی قبلی را منتشر نمی‌کند و خطا می‌دهد.
+بخش `networks` فهرست شبکه‌هاست:
 
-اگر `raw.githubusercontent.com` مستقیم در دسترس نباشد، اسکنر ابتدا آینه‌های `source_urls`
-(مثل `gh-proxy.org`) و در نهایت `source_url` را امتحان می‌کند. به این ترتیب قطعی موقت GitHub
-باعث از کار افتادن کل زمان‌بندی نمی‌شود.
+```json
+{
+  "id": "adsl",
+  "label": "ADSL",
+  "label_fa": "ای‌دی‌اس‌ال (سیم/PPPoE)",
+  "policy": "wan_only",
+  "interface": "wan",
+  "transport": "Ethernet / PPPoE (wan)",
+  "folder": "adsl",
+  "enabled": true
+}
+```
+
+- `id`: شناسهٔ شبکه برای `--network`.
+- `label`: برچسب انگلیسی که در نام نودها، README، metadata و commit استفاده می‌شود.
+- `label_fa`: توضیح فارسی برای README.
+- `policy` / `interface`: سیاست mwan3 و نام interface برای بررسی آنلاین بودن.
+- `folder`: نام پوشه در `output/`.
+- `enabled`: فعال/غیرفعال کردن اسکن شبکه در اجرای کامل.
+
+هر شبکه می‌تواند تنظیمات تست خودش را هم داشته باشد؛ این کلیدها مقدارهای سراسری را برای همان
+شبکه بازنویسی می‌کنند: `concurrency`، `prefilter`، `prefilter_concurrency`،
+`prefilter_timeout`، `xray_start_timeout`، `latency_timeout`، `speed_timeout`،
+`speed_bytes`، `min_speed_bytes`، `min_speed_mbps`، `top_n`، `batch_count`،
+`max_per_host`، `latency_urls` و `speed_urls`.
+
+در تنظیمات پیش‌فرض، شبکه‌های موبایل (`mci` و `irancell`) برای مصرف کمتر داده:
+
+- `speed_bytes = 1000000` (۱ مگابایت برای هر تست سرعت)
+- `min_speed_bytes = 16000`
+- `speed_timeout = 10`
+- `concurrency = 8`
+
+اگر مصرف داده مهم نیست، می‌توانید این مقادیر را بردارید تا از تنظیمات سراسری استفاده کنند.
+
+### روتر
+
+بخش `router` تنظیمات SSH و mwan3 را نگه می‌دارد:
+
+```json
+{
+  "enabled": true,
+  "host": "192.168.31.1",
+  "port": 22,
+  "user": "root",
+  "key_path": "~/.ssh/configscaner_router",
+  "rule": "pin_host_112",
+  "default_policy": "adsl_failover",
+  "settle_seconds": 2.0,
+  "verify_attempts": 8,
+  "verify_delay_seconds": 1.5,
+  "verify_urls": ["https://icanhazip.com", "https://ipv4.icanhazip.com"],
+  "verify_timeout": 8.0,
+  "connect_timeout": 10,
+  "command_timeout": 30.0,
+  "restore_retries": 3
+}
+```
+
+`verify_urls` باید سرویسی باشد که IP عمومی را به‌صورت متن برمی‌گرداند. بعد از هر تغییر سیاست،
+اسکنر تا `verify_attempts` بار سیاست قاعده، آنلاین بودن interface و IP خروجی را بررسی می‌کند.
+
+### قواعد بسته‌ها
+
+تعداد کل کانفیگ‌های هر شبکه برابر `top_n × batch_count` است. با پیش‌فرض‌ها، ۴۰ کانفیگ در
+۴ بستهٔ ۱۰تایی برای هر شبکه منتشر می‌شود. اگر تعداد کانفیگ‌های سالم کمتر باشد، فقط بسته‌های
+**کامل ۱۰تایی** منتشر می‌شوند؛ مثلاً ۳۴ کانفیگ سالم به ۳ بستهٔ ۱۰تایی تبدیل می‌شود. اگر حتی
+۱۰ کانفیگ سالم نباشد، آن شبکه خطا می‌دهد و خروجی قبلی‌اش دست نمی‌خورد.
+
+اگر `raw.githubusercontent.com` مستقیم در دسترس نباشد، اسکنر ابتدا آدرس‌های `source_urls`
+(مثل `gh-proxy.org`) و در نهایت `source_url` را امتحان می‌کند.
 
 ---
 
 ## روش انتخاب کانفیگ‌ها
 
-1. اشتراک مبدأ دانلود و خط‌به‌خط تجزیه می‌شود.
+1. اشتراک مبدأ یک‌بار دانلود و خط‌به‌خط تجزیه می‌شود.
 2. کانفیگ‌های مخدوش (مثل Base64 چسبیده به ابتدای لینک) هم بازیابی می‌شوند.
 3. آدرس‌های خصوصی/لوپ‌بک، پروتکل‌های پشتیبانی‌نشده و تکراری‌ها حذف می‌شوند.
-4. یک فیلتر سریع TCP انجام می‌شود.
-5. هر کانفیگ در یک پروسهٔ کوتاه‌عمر Xray با inbound محلی SOCKS تست می‌شود:
-   - تأخیر: `https://www.gstatic.com/generate_204` و جایگزین Cloudflare
-   - سرعت: دانلود ۲ مگابایت از `speed.cloudflare.com` و جایگزین Cachefly
-6. امتیاز نهایی: **۸۵٪ سرعت + ۱۵٪ تأخیر**
-7. حداکثر ۲ کانفیگ از هر هاست انتخاب می‌شود تا تنوع حفظ شود.
+4. برای هر شبکه جداگانه:
+   - سیاست mwan3 همان شبکه اعمال و خروجی آن تأیید می‌شود.
+   - فیلتر سریع TCP از روی همان اینترنت انجام می‌شود.
+   - هر کانفیگ در یک پروسهٔ کوتاه‌عمر Xray با inbound محلی SOCKS تست می‌شود:
+     - تأخیر: `https://www.gstatic.com/generate_204` و جایگزین Cloudflare
+     - سرعت: دانلود از `speed.cloudflare.com` و جایگزین Cachefly (برای موبایل ۱ مگابایت)
+   - امتیاز نهایی: **۸۵٪ سرعت + ۱۵٪ تأخیر**
+   - حداکثر ۲ کانفیگ از هر هاست انتخاب می‌شود تا تنوع حفظ شود.
+   - فقط بسته‌های کامل ۱۰تایی نگه داشته می‌شوند.
+5. سیاست پیش‌فرض روتر برگردانده می‌شود.
+6. خروجی هر شبکه در پوشهٔ خودش نوشته می‌شود و همه با هم در یک commit برچسب‌دار منتشر می‌شوند.
 
-همهٔ تست‌ها از اینترنت همین کامپیوتر انجام می‌شوند؛ بنابراین نتیجه با شرایط شبکهٔ واقعی شما
-همخوانی بیشتری دارد تا تست از سرور GitHub Actions.
-
----
-
-## تنظیم PassWall 2
-
-> **نسخهٔ PassWall:** اگر هستهٔ Xray شما نسخهٔ ۲۶ است، `luci-app-passwall2` باید حداقل
-> `26.11.11` باشد. نسخه‌های قدیمی‌تر فیلد حذف‌شدهٔ `proxySettings` را تولید می‌کنند و هسته
-> با خطای `The feature outbound "proxySettings" has been removed` بالا نمی‌آید.
-
-1. این آدرس را کپی کنید (آینهٔ `gh-proxy.org` برای شبکه‌هایی که GitHub خام را باز نمی‌کنند):
-
-   ```text
-   https://gh-proxy.org/https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/sub_base64.txt
-   ```
-
-   اگر شبکه‌تان به GitHub خام دسترسی دارد، می‌توانید مستقیم هم بدهید:
-
-   ```text
-   https://raw.githubusercontent.com/pekanshowroom-arch/v2ray-best10/refs/heads/main/output/sub_base64.txt
-   ```
-
-2. در PassWall 2 به بخش **Node Subscription / اشتراک** بروید.
-3. آدرس را اضافه کنید؛ نوع اشتراک **Base64** است. اگر باز نشد، `output/sub.txt` را بدهید.
-4. بعد از ذخیره، **Manual subscription** بزنید تا ۱۰ نود (بستهٔ اول) اضافه شوند.
-5. در **Basic Settings**:
-   - **Main switch** روشن باشد.
-   - **Client Proxy** روشن باشد تا دستگاه‌های LAN پروکسی شوند.
-   - **Localhost Proxy** روشن باشد تا خود روتر هم برای به‌روزرسانی اشتراک از پروکسی استفاده کند.
-   - از لیست **Node** نود **01** (بهترین کانفیگ) را انتخاب و ذخیره کنید.
-6. در تنظیمات اشتراک (صفحهٔ ویرایش اشتراک):
-   - **Filter keyword mode** روی حالت غیرفعال (`0`) باشد تا نام نودها حذف نشوند.
-   - **Update Once on Boot** روشن باشد.
-   - **Auto Update Mode** روی **Loop Mode** و بازهٔ **۶ ساعت** باشد.
-   - **Subscribe URL Access Method** روی **Auto** بماند.
-   - **allowInsecure** روشن نشود.
-7. بعد از هر به‌روزرسانی، PassWall نود فعلی را بر اساس `address:port` و گروه با نودهای جدید
-   تطبیق می‌دهد. اگر آن سرور در اشتراک جدید نباشد، اولین نود سالم اشتراک انتخاب می‌شود؛ بنابراین
-   هسته معمولاً روشن می‌ماند. با این حال بعد از هر اسکن، وضعیت **Core** و نود انتخاب‌شده را
-   یک‌بار بررسی کنید.
-
-> **دستگاه‌های دیگر:** به هر دستگاه یکی از بسته‌های `sub-02-base64.txt` تا `sub-04-base64.txt`
-> را بدهید تا ترافیک دستگاه‌ها روی نودهای مختلف پخش شود. برای اشتراک همه‌کاره،
-> `sub-all-base64.txt` را استفاده کنید.
-
-> Touch Check در صفحهٔ اصلی، اتصال خودِ روتر را تست می‌کند و ممکن است قرمز بماند در حالی که
-> دستگاه‌های LAN از پروکسی استفاده می‌کنند. تست واقعی را از یک کلاینت (مثلاً با باز کردن
-> Google) انجام دهید.
-
-> با هر اسکن، محتوای فایل عوض می‌شود. روتر فقط همان فایل کوچک را می‌گیرد و هیچ اسکنی روی روتر انجام نمی‌شود.
-
----
-
-## چند اینترنت هم‌زمان (MultiWAN) + PassWall 2
-
-### وضعیت فعلی روتر
-
-- دو اینترنت داریم: `wan` (اینترنت اصلی) و `wanb` (اینترنت دوم).
-- در MultiWAN Manager یک سیاست `balanced` با نسبت **۴ به ۱** (wan 80٪، wanb 20٪) و یک سیاست
-  `adsl_failover` (اول wan، بعد wanb) تعریف شده است.
-- قاعدهٔ پیش‌فرض (`default_rule_v4`) به `balanced` می‌رود؛ یعنی ترافیک به‌صورت
-  **per-connection** بین دو خط پخش می‌شود.
-- برای هر دو اینترنت `track_ip` تنظیم شد (`192.168.1.1`/`192.168.0.1` و `1.1.1.1`، `8.8.8.8`) و
-  وضعیت هر دو در `mwan3 status` به‌صورت **online و tracking active** دیده شد.
-- `mmx_mask` روی `0x3F00` است؛ یعنی mwan3 فقط بسته‌هایی را علامت‌گذاری می‌کند که قبلاً با
-  PassWall 2 علامت نخورده‌اند. به همین دلیل این دو کنار هم کار می‌کنند.
-
-### معماری پیشنهادی
-
-```text
-دستگاه‌های LAN
-      │
-      ▼
-PassWall 2 (nftables) ──► ترافیک ایران/چین: مستقیم (Direct)
-      │                   ترافیک خارج: نود 01 (بهترین کانفیگ)
-      ▼
-mwan3 (balanced) ──► wan (80٪) + wanb (20٪)
-```
-
-- **جداسازی داخل/خارج** کار PassWall 2 است: در نود `rulenode` (شنت)، قاعدهٔ `Iran` روی
-  `_direct` و `Default` روی بهترین نود اشتراک تنظیم می‌شود. ترافیک ایرانی از پروکسی رد نمی‌شود
-  و ترافیک خارجی از نود 01 عبور می‌کند.
-- **استفادهٔ هم‌زمان از دو اینترنت** کار mwan3 است: هر اتصال جدید (هر flow) به‌صورت
-  وزن‌دار روی wan یا wanb می‌رود. مرورگر، دانلود چندبخشی، و چند دستگاه هم‌زمان از هر دو خط
-  استفاده می‌کنند.
-
-### محدودیت مهم
-
-mwan3 **تجمیع واقعی پهنای‌باند** انجام نمی‌دهد. یک اتصال TCP واحد (مثلاً یک دانلود تک‌رشته‌ای
-یا Speedtest) فقط از یک اینترنت استفاده می‌کند و سرعتش از سرعت همان خط بیشتر نمی‌شود.
-برای جمع شدن واقعی دو خط در یک اتصال باید از MPTCP استفاده کنید (مثلاً OpenMPTCProuter با
-یک VPS). با mwan3 فقط «توزیع بار بین اتصال‌ها» و «فیل‌اور» دارید.
-
-### تنظیم وزن‌ها
-
-وزن‌ها را بر اساس سرعت واقعی دو خط تنظیم کنید. مثال:
-
-| نسبت سرعت | weight در member |
-|---|---|
-| ۴ برابر | `wan=4`, `wanb=1` |
-| ۲ برابر | `wan=2`, `wanb=1` |
-| برابر | `wan=1`, `wanb=1` |
-
-اگر یک خط ناپایدار است، از سیاست `adsl_failover` استفاده کنید و قاعدهٔ پیش‌فرض را به آن بدهید
-تا فقط وقتی خط اول قطع شد، خط دوم وارد شود.
-
-### پایدار نگه داشتن پروکسی
-
-اتصال Xray به سرور پروکسی هم یک flow است؛ با `balanced` ممکن است هر بار از یک خط خارج شود.
-اگر سرور پروکسی به تغییر IP حساس است یا قطعی مکرر دیدید، یکی از این دو کار را بکنید:
-
-1. **پایدار (پیشنهادی برای پروکسی):** یک قاعده در mwan3 بسازید که مقصدش IP سرور پروکسی باشد و
-   سیاستش `wan_only` باشد. در این حالت پروکسی همیشه از خط اصلی می‌رود و خط دوم برای ترافیک
-   مستقیم/داخلی و دستگاه‌های دیگر می‌ماند.
-2. **توزیع‌شده:** همه‌چیز روی `balanced` بماند تا هر اتصال پروکسی به‌صورت تصادفی بین دو خط
-   پخش شود (سرعت کل بهتر، ولی IP خروجی پروکسی ممکن است عوض شود).
-
-چون IP سرور پروکسی با هر اسکن عوض می‌شود، قاعدهٔ بند ۱ را بعد از هر اسکن به‌روز کنید یا از
-یک نام دامنهٔ ثابت برای نود استفاده کنید.
-
-### تنظیم در LuCI
-
-1. **MultiWAN Manager → Interface**: برای `wan` و `wanb` گزینهٔ tracking را روی ping بگذارید و
-   `1.1.1.1` و `8.8.8.8` را اضافه کنید (این کار انجام شده است).
-2. **Member**: وزن‌ها را مطابق جدول بالا تنظیم کنید.
-3. **Policy**: `balanced` را با memberهای وزن‌دار بسازید؛ `adsl_failover` را برای حالت فیل‌اور
-   نگه دارید.
-4. **Rule**: قاعدهٔ پیش‌فرض به `balanced` اشاره کند. برای پایدار کردن پروکسی، یک قاعدهٔ
-   `dest_ip = <IP سرور پروکسی>` با سیاست `wan_only` اضافه کنید.
-5. **PassWall 2 → Node List → rulenode → Edit**: `Iran` را روی `Direct` و `Default` را روی
-   بهترین نود اشتراک (01) بگذارید.
-6. **PassWall 2 → Basic Settings → Node**: `Xray _shunt：[rulenode]` را انتخاب و ذخیره کنید.
-7. بعد از ذخیره، **Core** باید RUNNING باشد. با باز کردن یک سایت خارجی و یک سایت ایرانی از
-   یک دستگاه LAN، خروجی درست را بررسی کنید.
-
-> بعد از هر به‌روزرسانی اشتراک، PassWall نودهای شنت را بر اساس `address:port` تطبیق می‌دهد.
-> اگر نود 01 عوض شده باشد، ممکن است `Default` به نود دیگری برود؛ یک‌بار در Node List مقدار
-> `Default` را بررسی کنید.
+همهٔ تست‌ها از اینترنت همین کامپیوتر و از مسیر همان شبکه انجام می‌شوند؛ بنابراین نتیجه با
+شرایط واقعی همان خط اینترنت همخوانی بیشتری دارد تا تست از سرور GitHub Actions.
 
 ---
 
 ## عیب‌یابی
 
-### `gh` وارد نشده است
+### خطای SSH یا کنترل روتر
 
-```powershell
-gh auth login --hostname github.com --git-protocol https --web
-```
+- کلید و مجوز آن را بررسی کنید:
+
+  ```powershell
+  ssh -i "$env:USERPROFILE\.ssh\configscaner_router" root@192.168.31.1 "uci -q get mwan3.pin_host_112.use_policy"
+  ```
+
+- وضعیت interfaceها و سیاست‌ها را روی روتر ببینید:
+
+  ```powershell
+  ssh -i "$env:USERPROFILE\.ssh\configscaner_router" root@192.168.31.1 "mwan3 status"
+  ```
+
+- اگر IP کامپیوتر اسکنر عوض شده، قاعدهٔ mwan3 یا `router.rule` در `config.json` را اصلاح کنید.
+- برای تست بدون تغییر سیاست روتر از `--no-router-control` استفاده کنید (برچسب شبکه ممکن است با
+  اینترنت واقعی مطابقت نداشته باشد).
+
+### یک شبکه اسکن نشد
+
+- با `--network <id> --limit 30 --no-push -v` همان شبکه را جداگانه اجرا کنید.
+- در لاگ ببینید سیاست شبکه روی `pin_host_112` اعمال شده، interface آنلاین بوده و IP خروجی
+  عمومی برگشته است.
+
+  ```powershell
+  ssh -i "$env:USERPROFILE\.ssh\configscaner_router" root@192.168.31.1 "mwan3 status"
+  ```
+
+- اگر مودم موبایل خاموش یا بدون اینترنت است، mwan3 آن interface را آفلاین نشان می‌دهد و اسکنر
+  همان شبکه را خطا می‌دهد؛ بقیهٔ شبکه‌ها ادامه پیدا می‌کنند.
+- اگر یک شبکه کانفیگ سالم کافی ندارد (کمتر از ۱۰)، چیزی برای آن شبکه منتشر نمی‌شود و خروجی
+  قبلی‌اش حفظ می‌شود.
 
 ### هیچ کانفیگی تست را پاس نکرد
 
 - اتصال اینترنت و دسترسی به `raw.githubusercontent.com` را بررسی کنید.
 - اگر دانلود با خطای `handshake timed out` یا `connection reset` متوقف شد، وجود آینه در
-  `config.json → source_urls` را بررسی کنید. اسکنر به‌طور خودکار `gh-proxy.org` و سپس منبع
-  اصلی را امتحان می‌کند و آدرس‌های جایگزین را در لاگ می‌نویسد.
-- اسکن سریع با لاگ کامل:
-
-  ```text
-  run.cmd --limit 30 -v
-  ```
-
+  `config.json → source_urls` را بررسی کنید.
 - در `config.json` مقدار `latency_timeout` را موقتاً بیشتر کنید (مثلاً `10`).
 - اگر منبع اصلی خراب/خالی است، آدرس دیگری با `--source` بدهید.
 
@@ -446,29 +502,31 @@ gh auth login --hostname github.com --git-protocol https --web
 
 - مخزن باید Public باشد.
 - نام کاربری/مخزن و شاخهٔ `main` را بررسی کنید.
-- مسیر باید به `output/sub_base64.txt` ختم شود.
+- مسیر باید به `output/<network>/sub_base64.txt` یا `output/<network>/sub-01-base64.txt`
+  ختم شود (مثلاً `output/adsl/sub_base64.txt`).
 
-### سرعت‌ها پایین‌اند
+### سرعت‌ها پایین‌اند یا دادهٔ موبایل زیاد مصرف می‌شود
 
-سرعت کانفیگ‌های عمومی معمولاً نوسان دارد. چند نکته:
-
-- اسکن را در ساعتی اجرا کنید که شبکهٔ شما خلوت است.
-- `concurrency` را کمی کم کنید تا تست‌ها روی پهنای باند هم رقابت نکنند.
-- `speed_bytes` را به `3000000` افزایش دهید (تست دقیق‌تر، اما کندتر).
+- اسکن را در ساعتی اجرا کنید که شبکه خلوت است.
+- `concurrency` را کم کنید تا تست‌ها روی پهنای باند رقابت نکنند.
+- در `config.json` بخش `networks` برای `mci` و `irancell` مقدار `speed_bytes` را کمتر کنید
+  (مثلاً `500000`) یا تعداد بسته‌ها را کم کنید.
 - اگر تعداد کانفیگ‌های سریع کم است، `min_speed_mbps` را پایین‌تر بیاورید.
+- برای تست کم‌مصرف: `run.cmd --network mci --limit 30 --no-push`.
 
 ---
 
 ## ساختار پروژه
 
 ```text
-bootstrap.py        دانلود و نصب Xray-core
+bootstrap.py        دانلود و نصب Xray-core v25.12.8
 subscription.py     دانلود و تجزیهٔ اشتراک (شامل Base64های چسبیده)
 config_parser.py    تبدیل لینک‌ها به outbound JSON و اعتبارسنجی
 tester.py           فیلتر TCP + تست واقعی latency/speed با Xray
-scanner.py          خط اصلی: دانلود، تست، رتبه‌بندی، خروجی، انتشار
-publisher.py        تولید فایل‌های اشتراک و commit/push به Git
-config.json          تنظیمات
+router_control.py   کنترل SSH و mwan3 برای انتخاب اینترنت هر شبکه
+scanner.py          خط اصلی: دانلود، اسکن مستقل هر شبکه، رتبه‌بندی، خروجی، انتشار
+publisher.py        تولید فایل‌های هر شبکه، README، metadata و commit/push به Git
+config.json         تنظیمات شبکه‌ها، روتر و تست
 setup.ps1           نصب اولیه
 run.ps1 / run.cmd   اجرای دستی
 setup_repo.ps1      ساخت مخزن GitHub و push اولیه
@@ -479,10 +537,12 @@ install_task.ps1    ثبت تسک زمان‌بندی ویندوز
 
 ## نکات امنیتی
 
+- این پروژه دیگر تنظیمات PassWall را تغییر نمی‌دهد؛ فقط خروجی‌های اشتراک را می‌سازد.
 - کانفیگ‌ها از منبع عمومی شخص ثالث می‌آیند و قابل اعتماد نیستند.
 - مخزن GitHub عمومی است؛ آن را فقط برای همین اشتراک نگه دارید.
 - اسکنر فقط از Xray رسمی استفاده می‌کند و کانفیگ‌ها را از شبکهٔ شما عبور می‌دهد.
-- فایل‌های `bin/`، `.venv/`، `logs/` و `runtime/` در Git نادیده گرفته می‌شوند.
+- فایل‌های `bin/`، `.venv/`، `logs/`، `tmp/` و `runtime/` در Git نادیده گرفته می‌شوند.
+- کلید SSH روتر را در جای امن نگه دارید و آن را در مخزن قرار ندهید.
 
 ---
 

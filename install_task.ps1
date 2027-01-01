@@ -54,7 +54,7 @@ Register-ScheduledTask `
     -Trigger $triggers `
     -Settings $settings `
     -Principal $principal `
-    -Description 'Fetches, tests and publishes the best V2Ray configs for PassWall 2.' `
+    -Description 'Scans ADSL, MCI and Irancell links independently and publishes the best V2Ray configs.' `
     -Force | Out-Null
 
 Write-Host "Task registered for user: $identity" -ForegroundColor Green

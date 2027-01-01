@@ -26,12 +26,14 @@ def _clean_display_name(name: str) -> str:
     return name[:90]
 
 
-def format_name(result: TestResult, rank: int) -> str:
+def format_name(result: TestResult, rank: int, network_label: str | None = None) -> str:
     config = result.config
     latency = f"{result.latency_ms:.0f}ms" if result.latency_ms is not None else "n/a"
     speed = f"{result.speed_mbps:.1f}Mbps" if result.speed_mbps else "n/a"
     original = _clean_display_name(config.name)
     base = f"{rank:02d} | {config.protocol.upper()} | {latency} | {speed}"
+    if network_label:
+        base = f"{rank:02d} | {network_label} | {config.protocol.upper()} | {latency} | {speed}"
     return f"{base} | {original}" if original else base
 
 
@@ -39,8 +41,8 @@ def rewrite_uri(uri: str, name: str) -> str:
     base = uri.split("#", 1)[0]
     if base.lower().startswith("vmess://"):
         # Most clients display the "ps" field from the VMess JSON payload, not
-        # the URI fragment.  Rewrite the payload so the rank/speed is visible
-        # in PassWall as well.
+        # the URI fragment.  Rewrite the payload so the rank/speed/network is
+        # visible in the client as well.
         payload = base[len("vmess://") :].strip()
         try:
             compact = re.sub(r"\s+", "", payload).replace("-", "+").replace("_", "/")
@@ -58,10 +60,12 @@ def rewrite_uri(uri: str, name: str) -> str:
     return f"{base}#{quote(name, safe='')}"
 
 
-def build_links(results: Iterable[TestResult]) -> list[str]:
+def build_links(results: Iterable[TestResult], network_label: str | None = None) -> list[str]:
     links: list[str] = []
     for rank, result in enumerate(results, start=1):
-        links.append(rewrite_uri(result.config.uri, format_name(result, rank)))
+        links.append(
+            rewrite_uri(result.config.uri, format_name(result, rank, network_label))
+        )
     return links
 
 
@@ -71,8 +75,29 @@ def _atomic_write(path: Path, text: str) -> None:
     os.replace(temporary, path)
 
 
-def _result_entry(result: TestResult, rank: int) -> dict:
-    name = format_name(result, rank)
+def _atomic_write_bytes(path: Path, data: bytes) -> None:
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_bytes(data)
+    os.replace(temporary, path)
+
+
+def _network_info(network: dict | None, egress_ip: str | None = None) -> dict | None:
+    if not network:
+        return None
+    return {
+        "id": network.get("id"),
+        "label": network.get("label") or network.get("id"),
+        "label_fa": network.get("label_fa"),
+        "folder": network.get("folder") or network.get("id"),
+        "policy": network.get("policy"),
+        "interface": network.get("interface"),
+        "transport": network.get("transport"),
+        "egress_ip": egress_ip,
+    }
+
+
+def _result_entry(result: TestResult, rank: int, network_label: str | None = None) -> dict:
+    name = format_name(result, rank, network_label)
     return {
         "rank": rank,
         "protocol": result.config.protocol,
@@ -107,8 +132,13 @@ def _metadata(
     duration: float,
     generated_at: datetime,
     batch_size: int,
+    network_info: dict | None = None,
 ) -> dict:
-    entries = [_result_entry(result, rank) for rank, result in enumerate(results, start=1)]
+    network_label = network_info.get("label") if network_info else None
+    entries = [
+        _result_entry(result, rank, network_label)
+        for rank, result in enumerate(results, start=1)
+    ]
     batches = []
     for offset in range(0, len(entries), batch_size):
         chunk = entries[offset : offset + batch_size]
@@ -123,7 +153,7 @@ def _metadata(
                 "selected": chunk,
             }
         )
-    return {
+    metadata = {
         "generated_at": generated_at.astimezone(timezone.utc).isoformat(timespec="seconds"),
         "source_url": source_url,
         "duration_seconds": round(duration, 1),
@@ -132,6 +162,9 @@ def _metadata(
         "batches": batches,
         "selected": entries,
     }
+    if network_info:
+        metadata = {"network": network_info, **metadata}
+    return metadata
 
 
 def _readme(
@@ -141,10 +174,32 @@ def _readme(
     stats: dict[str, int],
     generated_at: datetime,
     batch_size: int,
+    network_info: dict | None = None,
+    raw_base: str | None = None,
 ) -> str:
-    lines = [
-        "# Best V2Ray configs",
-        "",
+    title = "# Best V2Ray configs"
+    if network_info and network_info.get("label"):
+        title += f" — {network_info['label']}"
+    lines = [title, ""]
+    if network_info:
+        label = network_info.get("label") or ""
+        label_fa = network_info.get("label_fa")
+        if label_fa:
+            lines.append(f"Network: **{label}** — {label_fa}")
+        else:
+            lines.append(f"Network: **{label}**")
+        transport = network_info.get("transport")
+        policy = network_info.get("policy")
+        interface = network_info.get("interface")
+        if transport:
+            lines.append(f"Link: {transport}")
+        if policy:
+            suffix = f" (interface `{interface}`)" if interface else ""
+            lines.append(f"Router policy: `{policy}`{suffix}")
+        if network_info.get("egress_ip"):
+            lines.append(f"Public IP at scan time: `{network_info['egress_ip']}`")
+        lines.append("")
+    lines += [
         f"Last update: **{generated_at.astimezone(timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')}**",
         "",
         f"Source: <{source_url}>",
@@ -188,10 +243,22 @@ def _readme(
         "",
         "## Subscription URLs",
         "",
-        "- `sub_base64.txt` / `sub-01-base64.txt` - batch 1 (best configs, recommended for the router)",
-        "- `sub-02-base64.txt`, `sub-03-base64.txt`, ... - the next batches, 10 configs each",
+        "- `sub_base64.txt` / `sub-01-base64.txt` - batch 1 (best 10 configs, recommended for the router)",
+        "- `sub-02-base64.txt`, `sub-03-base64.txt`, ... - the next batches, exactly 10 configs each",
         "- `sub-all-base64.txt` - every selected config in one subscription",
         "- `sub.txt`, `sub-01.txt`, `sub-02.txt`, ... - the same batches as plain links",
+    ]
+    if raw_base:
+        lines += [
+            "",
+            f"- Batch 1 (Base64, raw): <{raw_base}/sub_base64.txt>",
+            f"- Batch 1 (plain, raw): <{raw_base}/sub.txt>",
+            f"- All selected (Base64, raw): <{raw_base}/sub-all-base64.txt>",
+            "",
+            f"For networks where raw GitHub is blocked, use the `gh-proxy.org` mirror: "
+            f"`https://gh-proxy.org/{raw_base}/sub_base64.txt`",
+        ]
+    lines += [
         "",
         "Use the **raw** GitHub URL of one of these files in your router. "
         "The repository is updated automatically by the scanner.",
@@ -210,11 +277,23 @@ def write_outputs(
     stats: dict[str, int],
     duration: float,
     batch_size: int = 10,
+    network: dict | None = None,
+    egress_ip: str | None = None,
+    raw_base: str | None = None,
 ) -> dict[str, Path]:
     output_dir.mkdir(parents=True, exist_ok=True)
     generated_at = datetime.now().astimezone()
     batch_size = max(1, int(batch_size))
-    links = build_links(results)
+    if not results:
+        raise ValueError("cannot write outputs without selected configs")
+    if len(results) % batch_size:
+        raise ValueError(
+            f"only complete batches may be published: {len(results)} configs "
+            f"is not a multiple of {batch_size}"
+        )
+    network_info = _network_info(network, egress_ip)
+    network_label = network_info.get("label") if network_info else None
+    links = build_links(results, network_label)
 
     files: dict[str, Path] = {}
     for index, offset in enumerate(range(0, len(links), batch_size), start=1):
@@ -264,6 +343,7 @@ def write_outputs(
         duration=duration,
         generated_at=generated_at,
         batch_size=batch_size,
+        network_info=network_info,
     )
     readme = _readme(
         results,
@@ -271,6 +351,8 @@ def write_outputs(
         stats=stats,
         generated_at=generated_at,
         batch_size=batch_size,
+        network_info=network_info,
+        raw_base=raw_base,
     )
     for name, content in {
         "best10.json": json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
@@ -280,6 +362,182 @@ def write_outputs(
         _atomic_write(path, content)
         files[name] = path
     return files
+
+
+_LEGACY_MIRROR_RE = re.compile(
+    r"^(?:sub(?:-\d{2,})?(?:-base64)?|sub-all(?:-base64)?|sub_base64)\.txt$"
+)
+_BATCH_FILE_RE = re.compile(r"^sub-\d{2,}(?:-base64)?\.txt$")
+
+
+def mirror_legacy_root(network_dir: Path, root_dir: Path) -> dict[str, Path]:
+    """Mirror one network's files into the legacy root output layout.
+
+    The root ``sub_base64.txt`` URL is already configured on the router, so the
+    legacy root remains a mirror of the primary (ADSL) network while each
+    network also has its own labelled folder.
+    """
+    root_dir.mkdir(parents=True, exist_ok=True)
+    files: dict[str, Path] = {}
+    source_files: list[Path] = []
+    for candidate in sorted(network_dir.iterdir()):
+        if not candidate.is_file():
+            continue
+        if candidate.name == "best10.json" or _LEGACY_MIRROR_RE.fullmatch(candidate.name):
+            source_files.append(candidate)
+
+    source_batches = {
+        candidate.name
+        for candidate in source_files
+        if _BATCH_FILE_RE.fullmatch(candidate.name)
+    }
+    for candidate in source_files:
+        destination = root_dir / candidate.name
+        _atomic_write_bytes(destination, candidate.read_bytes())
+        files[candidate.name] = destination
+
+    for candidate in root_dir.iterdir():
+        if not candidate.is_file():
+            continue
+        if _BATCH_FILE_RE.fullmatch(candidate.name) and candidate.name not in source_batches:
+            candidate.unlink()
+            files[f"removed-{candidate.name}"] = candidate
+    return files
+
+
+def _read_json(path: Path) -> dict | None:
+    try:
+        with path.open("r", encoding="utf-8") as handle:
+            data = json.load(handle)
+        return data if isinstance(data, dict) else None
+    except Exception:
+        return None
+
+
+def write_index_readme(
+    *,
+    output_dir: Path,
+    networks: list[dict],
+    legacy_root_network: str | None = "adsl",
+    legacy_mirror: bool = True,
+    repo_base: str | None = None,
+) -> Path:
+    """Write the root output/README.md index for all configured networks."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    lines = [
+        "# Best V2Ray configs — networks",
+        "",
+        "خروجی‌های مستقل برای هر شبکهٔ اینترنت روتر. هر بستهٔ اشتراک دقیقاً ۱۰ کانفیگ دارد "
+        "و فقط بسته‌های کامل ۱۰تایی منتشر می‌شوند.",
+        "",
+        "Independent scan results for each router internet link. "
+        "Every subscription batch contains exactly 10 configs.",
+        "",
+        "## Networks",
+        "",
+        "| Network | Folder | Last update (UTC) | Working / tested | Batches | Batch 1 | README |",
+        "|---|---|---|---:|---|---|---|",
+    ]
+
+    labels: dict[str, str] = {}
+    for network in networks:
+        network_id = str(network.get("id") or network.get("folder") or "")
+        folder = str(network.get("folder") or network_id)
+        label = str(network.get("label") or network_id)
+        label_fa = str(network.get("label_fa") or "")
+        metadata = _read_json(output_dir / folder / "best10.json")
+        if metadata:
+            info = metadata.get("network") if isinstance(metadata.get("network"), dict) else {}
+            label = str(info.get("label") or label)
+            label_fa = str(info.get("label_fa") or label_fa)
+            generated = str(metadata.get("generated_at") or "—")
+            stats = metadata.get("stats") if isinstance(metadata.get("stats"), dict) else {}
+            working = stats.get("working", "—")
+            tested = stats.get("tested", "—")
+            batches = stats.get("batches")
+            if batches is None:
+                batches = len(metadata.get("batches") or [])
+            batch_size = metadata.get("batch_size") or 10
+            batches_cell = f"{batches} × {batch_size}" if batches else "—"
+            batch1_cell = (
+                f"[Base64]({folder}/sub-01-base64.txt) · "
+                f"[Plain]({folder}/sub-01.txt)"
+            )
+            readme_cell = f"[{label}]({folder}/README.md)"
+            policy = str(info.get("policy") or network.get("policy") or "")
+            egress_ip = str(info.get("egress_ip") or "")
+        else:
+            generated = "not scanned yet"
+            working = "—"
+            tested = "—"
+            batches_cell = "—"
+            batch1_cell = "—"
+            readme_cell = "—"
+            policy = str(network.get("policy") or "")
+            egress_ip = ""
+
+        name_cell = f"**{label}**"
+        if label_fa:
+            name_cell += f" — {label_fa}"
+        details = []
+        if policy:
+            details.append(f"`{policy}`")
+        if egress_ip:
+            details.append(f"`{egress_ip}`")
+        if details:
+            name_cell += "<br>" + " · ".join(details)
+        lines.append(
+            f"| {name_cell} | `{folder}/` | {generated} | {working} / {tested} | "
+            f"{batches_cell} | {batch1_cell} | {readme_cell} |"
+        )
+        labels[network_id] = label
+        labels[folder] = label
+
+    if legacy_mirror and legacy_root_network:
+        legacy_label = labels.get(legacy_root_network, legacy_root_network.upper())
+        lines += [
+            "",
+            f"> Legacy root files (`sub_base64.txt`, `sub.txt`, `sub-*.txt`, "
+            f"`sub-all*.txt`, `best10.json`) mirror the **{legacy_label}** network "
+            "for backward compatibility.",
+        ]
+
+    if repo_base:
+        lines += [
+            "",
+            "## Raw subscription URLs (Base64)",
+            "",
+            "| Network | Batch 1 (router) | All selected | Folder |",
+            "|---|---|---|---|",
+        ]
+        for network in networks:
+            network_id = str(network.get("id") or network.get("folder") or "")
+            folder = str(network.get("folder") or network_id)
+            label = labels.get(network_id, network_id)
+            folder_dir = output_dir / folder
+            if not (folder_dir / "sub_base64.txt").is_file():
+                continue
+            base = f"{repo_base}/{folder}"
+            lines.append(
+                f"| {label} | <{base}/sub_base64.txt> | "
+                f"<{base}/sub-all-base64.txt> | <{base}/> |"
+            )
+
+    lines += [
+        "",
+        "## Notes",
+        "",
+        "- Batch 1 (`sub_base64.txt` / `sub-01-base64.txt`) is the best 10 configs for that network.",
+        "- Each batch file contains exactly 10 configs; only complete batches are published.",
+        "- If raw GitHub is blocked, prefix a raw URL with `https://gh-proxy.org/`.",
+        "- The repository is updated automatically by the scanner.",
+        "",
+        "> This file is generated automatically. Do not edit it by hand.",
+        "",
+    ]
+    path = output_dir / "README.md"
+    _atomic_write(path, "\n".join(lines))
+    return path
 
 
 def _run_git(repo_dir: Path, *args: str, timeout: float = 120.0) -> subprocess.CompletedProcess[str]:
@@ -322,7 +580,11 @@ def publish_to_git(
     if not _git_output(repo_dir, "config", "user.email"):
         _run_git(repo_dir, "config", "user.email", "config-scanner@localhost")
 
-    relative_files = [str(Path(path).relative_to(repo_dir)).replace("\\", "/") for path in files]
+    relative_files = list(
+        dict.fromkeys(
+            str(Path(path).relative_to(repo_dir)).replace("\\", "/") for path in files
+        )
+    )
     added = _run_git(repo_dir, "add", "--", *relative_files)
     if added.returncode != 0:
         return False, f"git add failed: {added.stderr.strip()}"
@@ -353,7 +615,7 @@ def publish_to_git(
     return True, "pushed"
 
 
-def raw_urls(repo_dir: Path, branch: str) -> dict[str, str]:
+def raw_urls(repo_dir: Path, branch: str, folder: str | None = None) -> dict[str, str]:
     remote_url = _git_output(repo_dir, "remote", "get-url", "origin")
     if not remote_url:
         return {}
@@ -362,12 +624,16 @@ def raw_urls(repo_dir: Path, branch: str) -> dict[str, str]:
         return {}
     owner = match.group("owner")
     repo = match.group("repo")
-    base = f"https://raw.githubusercontent.com/{owner}/{repo}/refs/heads/{branch}/output"
+    root = f"https://raw.githubusercontent.com/{owner}/{repo}/refs/heads/{branch}/output"
+    network_folder = str(folder or "").strip().strip("/")
+    base = f"{root}/{network_folder}" if network_folder else root
     return {
         "base64": f"{base}/sub_base64.txt",
         "plain": f"{base}/sub.txt",
         "all_base64": f"{base}/sub-all-base64.txt",
         "all_plain": f"{base}/sub-all.txt",
         "base": base,
+        "root": root,
+        "readme": f"{base}/README.md",
         "metadata": f"{base}/best10.json",
     }
